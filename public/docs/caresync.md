@@ -1,6 +1,6 @@
 # CareSync: Technical Overview
 
-CareSync is an **AI-first telehealth platform** for patients, doctors and admins: a tool-calling AI agent for booking, a clinical co-pilot and voice-to-SOAP for doctors, document reading with vision models, plus appointment booking with online payment, video consultations, medical records and lab tests. This page explains **what it is built with, how it works and how it is secured**, for reviewers who want to understand the engineering without reading the source. Short screen recordings from the running app appear next to the features they show.
+CareSync is an **AI-first telehealth platform** for patients, doctors and admins: a tool-calling AI agent for booking, a clinical co-pilot and voice-to-SOAP for doctors, document reading with vision models, plus appointment booking with online payment, video consultations, medical records and lab tests. This page explains **what it is built with, how it works and how it is secured**, screen recordings from the running app appear next to the features they show.
 
 > **Live app:** [caresync-vikrant.vercel.app](https://caresync-vikrant.vercel.app/) · Built and maintained by **Vikrant Chauhan** · Source code is private; a walkthrough is available on request.
 
