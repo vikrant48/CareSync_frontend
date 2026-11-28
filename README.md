@@ -16,21 +16,6 @@ Angular 19 single-page app for CareSync, a healthcare platform with patient, doc
 
 Angular 19 · TypeScript · Tailwind CSS · RxJS · Chart.js · LiveKit (video) · jsPDF
 
-## Getting started
-
-```bash
-cp .env.example .env   # fill in API_BASE_URL, GOOGLE_CLIENT_ID, etc.
-npm install
-npm start
-```
-
-`npm start` and `npm run build` first generate `src/environments/` from `.env` via `scripts/set-env.js`. The app needs the CareSync backend API running.
-
-## Build
-
-```bash
-npm run build
-```
 
 ## Docs page
 
