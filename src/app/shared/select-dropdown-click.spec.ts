@@ -1,28 +1,37 @@
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideHttpClient } from '@angular/common/http';
-import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { provideRouter } from '@angular/router';
-import { RegisterComponent } from './register.component';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { SelectDropdownComponent } from './select-dropdown.component';
+
+@Component({
+  standalone: true,
+  imports: [ReactiveFormsModule, SelectDropdownComponent],
+  template: `<form [formGroup]="form">
+    <app-select-dropdown label="Gender" [options]="genders" placeholder="Select gender" formControlName="gender">
+    </app-select-dropdown>
+  </form>`,
+})
+class HostComponent {
+  genders = ['MALE', 'FEMALE', 'OTHER'];
+  form = new FormGroup({ gender: new FormControl('') });
+}
 
 /**
  * Regression: a real mouse click is mousedown -> (change detection) -> mouseup -> click.
  * If the option elements are re-created during that change detection, the click is lost.
+ * (Moved from the register page, which no longer asks for gender.)
  */
-describe('Register: gender selection with a real click sequence', () => {
+describe('SelectDropdown: selection with a real click sequence', () => {
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [RegisterComponent],
-      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
-    }).compileComponents();
+    await TestBed.configureTestingModule({ imports: [HostComponent] }).compileComponents();
   });
 
   it('keeps the pressed option in the DOM and selects it', () => {
-    const fixture = TestBed.createComponent(RegisterComponent);
+    const fixture = TestBed.createComponent(HostComponent);
     document.body.appendChild(fixture.nativeElement);
     fixture.detectChanges();
 
-    const host = Array.from(fixture.nativeElement.querySelectorAll('app-select-dropdown') as NodeListOf<HTMLElement>)
-      .find((el) => el.textContent?.includes('Gender'))!;
+    const host = fixture.nativeElement.querySelector('app-select-dropdown') as HTMLElement;
     const trigger = host.querySelector('button') as HTMLButtonElement;
     trigger.click();
     fixture.detectChanges();
@@ -39,7 +48,7 @@ describe('Register: gender selection with a real click sequence', () => {
     pressed.click();
     fixture.detectChanges();
 
-    expect(fixture.componentInstance.basicForm.get('gender')?.value).toBe('FEMALE');
+    expect(fixture.componentInstance.form.get('gender')?.value).toBe('FEMALE');
     expect(trigger.textContent?.toLowerCase()).toContain('female');
     fixture.nativeElement.remove();
   });

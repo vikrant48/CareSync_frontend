@@ -1,0 +1,336 @@
+import { AfterViewInit, Component, DestroyRef, ElementRef, PLATFORM_ID, ViewChild, inject } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router, RouterModule } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { AuthService } from '../../core/services/auth.service';
+import { SpecializationService } from '../../core/services/specialization.service';
+import {
+  PlatformStats,
+  PlatformStatsService,
+  PublicHome,
+  SpecialtyCount,
+  Testimonial,
+} from '../../core/services/platform-stats.service';
+import { SelectDropdownComponent } from '../../shared/select-dropdown.component';
+import { FeatureCarouselComponent } from './feature-carousel.component';
+import { doctorDisplayName } from '../../shared/utils/doctor-name.util';
+
+type Need = 'consult' | 'lab' | 'records';
+
+interface NeedOption {
+  value: Need;
+  label: string;
+  icon: string;
+}
+
+interface Service {
+  icon: string;
+  /** Card picture, from public/assets/features */
+  image: string;
+  title: string;
+  body: string;
+}
+
+/** A "Why CareSync" tile. value null = still loading. */
+interface StatTile {
+  value: string | null;
+  /** Full number, when `value` is shortened (e.g. "1.2L"); read by screen readers */
+  exact?: string;
+  label: string;
+  hint: string;
+  icon: string;
+}
+
+interface Faq {
+  q: string;
+  a: string;
+}
+
+/**
+ * Public start page: what CareSync offers, live specialties, and a quick start that remembers what the visitor
+ * wanted (e.g. "cardiology consult") so sign-up or login lands them on that page instead of the dashboard.
+ */
+@Component({
+  selector: 'app-landing',
+  standalone: true,
+  imports: [CommonModule, FormsModule, RouterModule, SelectDropdownComponent, FeatureCarouselComponent],
+  templateUrl: './landing.component.html',
+})
+export class LandingComponent implements AfterViewInit {
+  private auth = inject(AuthService);
+  private router = inject(Router);
+  private destroyRef = inject(DestroyRef);
+  private isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+
+  @ViewChild('hero') private hero?: ElementRef<HTMLElement>;
+  @ViewChild('quickStart') private quickStart?: ElementRef<HTMLElement>;
+
+  readonly year = new Date().getFullYear();
+
+  specializations: string[] = [];
+  /** Quick-start dropdown options: the master list plus any specialty a verified doctor practises (same as the chips) */
+  specialtyOptions: string[] = [];
+  /** Specialty chips shown before "Show all" */
+  readonly chipLimit = 14;
+  showAllSpecialties = false;
+
+  need: Need = 'consult';
+  specialty = '';
+
+  /** The mobile bar appears once the hero (with its own buttons) has scrolled away */
+  showStickyBar = false;
+
+  readonly needs: NeedOption[] = [
+    { value: 'consult', label: 'Consult a doctor', icon: 'fa-solid fa-user-doctor' },
+    { value: 'lab', label: 'Book a lab test', icon: 'fa-solid fa-flask-vial' },
+    { value: 'records', label: 'Keep my reports', icon: 'fa-solid fa-folder-open' },
+  ];
+
+  readonly services: Service[] = [
+    {
+      icon: 'fa-solid fa-calendar-check',
+      title: 'Book a specialist',
+      image: '/assets/features/ai-booking.png',
+      body: 'Filter doctors by specialty, gender and location. Fees and open slots are shown before you confirm.',
+    },
+    {
+      icon: 'fa-solid fa-video',
+      title: 'Video consultations',
+      image: '/assets/features/video-consulting.png',
+      body: 'Join from your browser, nothing to install. Your doctor sees your pre-visit answers before the call.',
+    },
+    {
+      icon: 'fa-solid fa-flask-vial',
+      title: 'Lab tests',
+      image: '/assets/features/ai-ready.png',
+      body: 'Book tests, track the booking, and find the report in your account when it is ready.',
+    },
+    {
+      icon: 'fa-solid fa-file-medical',
+      title: 'Reports and prescriptions',
+      image: '/assets/features/vision-scanner.png',
+      body: 'Scan a prescription or lab report with the assistant. Medicines, doses and test values are read out for you.',
+    },
+    {
+      icon: 'fa-solid fa-comments',
+      title: 'Chat with your doctor',
+      image: '/assets/features/realtime-chat.png',
+      body: 'Ask a follow-up question about an appointment without booking a new one.',
+    },
+    {
+      icon: 'fa-solid fa-heart-pulse',
+      title: 'Vitals over time',
+      image: '/assets/features/ai-summary.png',
+      body: 'Log blood pressure, sugar and weight, and see how they change between visits.',
+    },
+  ];
+
+  readonly steps = [
+    {
+      title: 'Create your account',
+      body: 'Name, email, mobile number, username and password. Date of birth and the rest can wait for your profile.',
+    },
+    {
+      title: 'Pick a doctor and a time',
+      body: 'Compare doctors in the specialty you need, check their fees, and choose a free slot.',
+    },
+    {
+      title: 'Consult, then keep the record',
+      body: 'Prescription, notes and reports stay in your history, ready for the next doctor you see.',
+    },
+  ];
+
+  readonly patientPoints = [
+    'Appointments, payments and refunds in one list',
+    'Reschedule or cancel from My appointments',
+    'Your full medical history, exportable',
+    'See and sign out the devices that use your account',
+  ];
+
+  readonly doctorPoints = [
+    'Weekly schedule, leave days and appointment requests',
+    'Dictate notes; they are organised into SOAP sections',
+    'Patient history and pre-visit answers before each visit',
+    'Earnings and practice reports',
+  ];
+
+  readonly faqs: Faq[] = [
+    {
+      q: 'Does it cost anything to create an account?',
+      a: 'No. Signing up is free. You pay a consultation or test fee only when you book, and the amount is shown before you confirm.',
+    },
+    {
+      q: 'What do I need to sign up?',
+      a: 'Your first and last name, email, mobile number, a username and a password. Date of birth, gender and medical details can be added from your profile whenever you like.',
+    },
+    {
+      q: 'Can I see a doctor online?',
+      a: 'Yes. Video consultations run in the browser on your phone or computer, so there is no app to install.',
+    },
+    {
+      q: 'How is my health information protected?',
+      a: 'Sensitive fields such as your name, mobile number and medical notes are encrypted in the database (AES-256-GCM). Only you and the doctors treating you can open your records, and you can sign out other devices from Settings.',
+    },
+    {
+      q: 'Can I cancel or reschedule an appointment?',
+      a: 'Yes, from My appointments. If you paid online, the refund and its status appear under Payments.',
+    },
+    {
+      q: 'I am a doctor. How do I join?',
+      a: 'Choose “Doctor” while signing up and verify your email. Then add your specialty, fees, schedule and qualifications from your profile.',
+    },
+  ];
+
+  /** Live platform totals; null while loading. statsFailed switches the cards to product facts. */
+  stats: PlatformStats | null = null;
+  statsFailed = false;
+
+  /** Reviews, specialty counts and the overall rating from the database; null while loading or if it failed */
+  home: PublicHome | null = null;
+  readonly stars = [1, 2, 3, 4, 5];
+
+  constructor() {
+    inject(SpecializationService)
+      .getAllSpecializations()
+      .pipe(takeUntilDestroyed())
+      .subscribe((specs) => {
+        this.specializations = specs || [];
+        this.updateSpecialtyOptions();
+      });
+
+    inject(PlatformStatsService)
+      .getStats()
+      .pipe(takeUntilDestroyed())
+      .subscribe({
+        next: (stats) => (this.stats = stats),
+        error: () => (this.statsFailed = true),
+      });
+
+    inject(PlatformStatsService)
+      .getHome()
+      .pipe(takeUntilDestroyed())
+      .subscribe({
+        next: (home) => {
+          this.home = home;
+          this.updateSpecialtyOptions();
+        },
+        error: () => {}, // the sections that need it stay hidden
+      });
+  }
+
+  /** Kept in a field, not a getter, so the dropdown gets a stable array */
+  private updateSpecialtyOptions() {
+    const names = new Map<string, string>();
+    for (const name of [...this.specializations, ...(this.home?.specialties.map((s) => s.name) ?? [])]) {
+      const key = name.trim().toLowerCase();
+      if (key && !names.has(key)) names.set(key, name.trim());
+    }
+    this.specialtyOptions = [...names.values()].sort((a, b) => a.localeCompare(b));
+  }
+
+  /** True once at least one specialty has a verified doctor, so the chips show counts */
+  get hasSpecialtyCounts(): boolean {
+    return !!this.home?.specialties.some((s) => s.doctors > 0);
+  }
+
+  ngAfterViewInit() {
+    if (!this.isBrowser || !this.hero || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(([entry]) => (this.showStickyBar = !entry.isIntersecting), {
+      threshold: 0,
+    });
+    observer.observe(this.hero.nativeElement);
+    this.destroyRef.onDestroy(() => observer.disconnect());
+  }
+
+  /** "Why CareSync" cards: live totals from the database, never invented figures */
+  get whyStats(): StatTile[] {
+    if (this.statsFailed) return this.productFacts;
+    const s = this.stats;
+    const practised = this.home?.specialties.filter((sp) => sp.doctors > 0).length ?? 0;
+    return [
+      {
+        ...this.formatCount(s?.doctors),
+        label: 'Doctors on CareSync',
+        hint: practised ? `Across ${practised} ${practised === 1 ? 'specialty' : 'specialties'}` : 'Registered on CareSync',
+        icon: 'fa-solid fa-user-doctor',
+      },
+      { ...this.formatCount(s?.verifiedDoctors), label: 'Verified doctors', hint: 'Profiles checked by our team', icon: 'fa-solid fa-user-check' },
+      { ...this.formatCount(s?.patients), label: 'Patients registered', hint: 'With an account on CareSync', icon: 'fa-solid fa-users' },
+      { ...this.formatCount(s?.appointments), label: 'Appointments booked', hint: 'Booked since launch', icon: 'fa-solid fa-calendar-check' },
+      { ...this.formatCount(s?.feedbacks), label: 'Reviews from patients', hint: 'Ratings and comments on doctors', icon: 'fa-solid fa-star' },
+    ];
+  }
+
+  private static readonly COMPACT = new Intl.NumberFormat('en-IN', { notation: 'compact', maximumFractionDigits: 1 });
+
+  /**
+   * "99,999" is the longest number that fits a tile at every width; from 1 lakh up it is shortened
+   * ("1.2L", "1.2Cr") and the exact figure is kept for screen readers.
+   */
+  private formatCount(value: number | undefined): Pick<StatTile, 'value' | 'exact'> {
+    if (value === undefined) return { value: null };
+    const exact = value.toLocaleString('en-IN');
+    return value >= 100000 ? { value: LandingComponent.COMPACT.format(value), exact } : { value: exact };
+  }
+
+  /** Shown instead when the totals cannot be loaded, so the section is never empty */
+  private get productFacts(): StatTile[] {
+    const specialties = this.specializations.length;
+    const first: StatTile = specialties
+      ? { value: String(specialties), label: 'Medical specialties', hint: 'To book a doctor from', icon: 'fa-solid fa-stethoscope' }
+      : { value: '24/7', label: 'Online booking', hint: 'Whenever it suits you', icon: 'fa-solid fa-calendar-check' };
+    return [
+      first,
+      { value: 'AES-256', label: 'Encrypted records', hint: 'On your health information', icon: 'fa-solid fa-shield-halved' },
+      { value: '6', label: 'Fields to sign up', hint: 'The rest can wait', icon: 'fa-solid fa-user-plus' },
+      { value: '0', label: 'Apps to install', hint: 'Video visits run in the browser', icon: 'fa-solid fa-video' },
+    ];
+  }
+
+  /** Specialty chips with live doctor counts; just the names when the counts are not available */
+  get specialtyChips(): SpecialtyCount[] {
+    const counted = this.home?.specialties;
+    return counted?.length ? counted : this.specializations.map((name) => ({ name, doctors: 0 }));
+  }
+
+  get visibleSpecialties(): SpecialtyCount[] {
+    const chips = this.specialtyChips;
+    return this.showAllSpecialties ? chips : chips.slice(0, this.chipLimit);
+  }
+
+  doctorName(t: Testimonial): string {
+    return doctorDisplayName({ name: t.doctorName }) || 'CareSync doctor';
+  }
+
+
+  /** The page the visitor asked for, opened after sign-up or login */
+  private targetUrl(): string {
+    switch (this.need) {
+      case 'lab':
+        return '/lab-tests';
+      case 'records':
+        return '/patient/reports';
+      default:
+        return this.specialty
+          ? `/patient/book-appointment?specialization=${encodeURIComponent(this.specialty)}`
+          : '/patient/book-appointment';
+    }
+  }
+
+  start(destination: '/register' | '/login' = '/register') {
+    this.auth.rememberReturnUrl(this.targetUrl());
+    this.router.navigateByUrl(destination);
+  }
+
+  /** A specialty chip fills in the quick start and brings it into view */
+  chooseSpecialty(name: string) {
+    this.need = 'consult';
+    this.specialty = name;
+    const card = this.quickStart?.nativeElement;
+    if (!card) return;
+    const reduceMotion = this.isBrowser && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    card.querySelector<HTMLButtonElement>('[data-continue]')?.focus({ preventScroll: true });
+  }
+}

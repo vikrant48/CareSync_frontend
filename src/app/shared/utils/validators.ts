@@ -9,12 +9,13 @@ import { toLocalDateKey } from './format.util';
 export class AppValidators {
   /**
    * Phone number with an optional country-code prefix ("+91 98765 43210").
-   * A bare prefix ("+91 ") counts as empty. Otherwise the national part must be `digits` long.
+   * A bare prefix ("+91 ") counts as empty: allowed, or a `required` error when `required` is true.
+   * Otherwise the national part must be `digits` long.
    */
-  static phone(digits = 10, countryCode = '91'): ValidatorFn {
+  static phone(digits = 10, countryCode = '91', required = false): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
       const raw = String(control.value ?? '').replace(/[\s-]/g, '');
-      if (!raw || raw === '+' || raw === `+${countryCode}`) return null;
+      if (!raw || raw === '+' || raw === `+${countryCode}`) return required ? { required: true } : null;
       const national = raw.startsWith(`+${countryCode}`) ? raw.slice(countryCode.length + 1) : raw.replace(/^\+/, '');
       return /^\d+$/.test(national) && national.length === digits ? null : { phone: { digits } };
     };

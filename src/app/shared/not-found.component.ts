@@ -76,7 +76,7 @@ export class NotFoundComponent {
       const userRole = this.authService.role();
       this.authService.redirectToDashboard(userRole);
     } else {
-      this.router.navigate(['/login']);
+      this.router.navigate(['/home']);
     }
   }
 

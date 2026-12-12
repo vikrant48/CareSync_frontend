@@ -7,9 +7,6 @@ import { CONSENT_VERSION, RegisterRequest, Role, SignUpConsent } from '../../cor
 import { ToastService } from '../../core/services/toast.service';
 import { SelectDropdownComponent } from '../../shared/select-dropdown.component';
 import { SpecializationService } from '../../core/services/specialization.service';
-import { MasterDataService } from '../../core/services/master-data.service';
-import { DatePickerComponent } from '../../shared/date-picker.component';
-import { FeatureCarouselComponent } from './feature-carousel.component';
 import { ModalShellComponent } from '../../shared/ui/modal-shell.component';
 import { environment } from '../../../../environments/environment';
 import { AppValidators, validationMessage } from '../../shared/utils/validators';
@@ -17,7 +14,7 @@ import { AppValidators, validationMessage } from '../../shared/utils/validators'
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, FormsModule, RouterModule, SelectDropdownComponent, DatePickerComponent, FeatureCarouselComponent, ModalShellComponent],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule, RouterModule, SelectDropdownComponent, ModalShellComponent],
   templateUrl: './register.component.html',
   styleUrl: './register.component.css'
 })
@@ -25,7 +22,6 @@ export class RegisterComponent implements OnInit {
   private auth = inject(AuthService);
   private toast = inject(ToastService);
   private specializationService = inject(SpecializationService);
-  private masterDataService = inject(MasterDataService);
   private platformId = inject(PLATFORM_ID);
 
   specializations: string[] = [];
@@ -48,9 +44,7 @@ export class RegisterComponent implements OnInit {
       firstName: ['', [AppValidators.requiredText(), Validators.maxLength(50)]],
       lastName: ['', [AppValidators.requiredText(), Validators.maxLength(50)]],
       email: ['', [Validators.required, Validators.email, Validators.maxLength(120)]],
-      contactInfo: ['+91 ', [AppValidators.phone(10)]],
-      dateOfBirth: ['', [AppValidators.notInFuture(), AppValidators.maxAge(120)]],
-      gender: ['', Validators.required],
+      contactInfo: ['+91 ', [AppValidators.phone(10, '91', true)]],
       username: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(30), AppValidators.noWhitespace()]],
       password: ['', [Validators.required, Validators.minLength(6)]],
     });
@@ -66,11 +60,6 @@ export class RegisterComponent implements OnInit {
 
     this.doctorForm = this.fb.group({
       specialization: ['', Validators.required],
-      experience: [null, [Validators.min(0), Validators.max(70)]],
-    });
-
-    this.patientForm = this.fb.group({
-      bloodGroup: [''],
     });
   }
 
@@ -78,14 +67,6 @@ export class RegisterComponent implements OnInit {
     this.specializationService.getAllSpecializations().subscribe({
       next: (specs) => this.specializations = specs || [],
       error: (err) => console.error('Failed to load specializations', err)
-    });
-
-    this.masterDataService.getAllMasterData().subscribe({
-      next: (data) => {
-        if (data.genders?.length) this.genders = data.genders;
-        if (data.bloodGroups?.length) this.bloodGroups = data.bloodGroups;
-      },
-      error: (err) => console.error('Failed to load master data', err)
     });
   }
 
@@ -107,22 +88,6 @@ export class RegisterComponent implements OnInit {
   verificationForm!: FormGroup;
   roleForm!: FormGroup;
   doctorForm!: FormGroup;
-  patientForm!: FormGroup;
-
-  genders = ['MALE', 'FEMALE', 'OTHER'];
-  bloodGroups: string[] = [];
-
-  incrementExperience() {
-    const current = this.doctorForm.get('experience')?.value || 0;
-    this.doctorForm.patchValue({ experience: Math.min(70, current + 1) });
-  }
-
-  decrementExperience() {
-    const current = this.doctorForm.get('experience')?.value || 0;
-    if (current > 0) {
-      this.doctorForm.patchValue({ experience: current - 1 });
-    }
-  }
 
   // Helper method to check if a field is invalid and should show error
   isFieldInvalid(fieldName: string, form: FormGroup): boolean {
@@ -143,13 +108,10 @@ export class RegisterComponent implements OnInit {
       lastName: 'Last name',
       email: 'Email',
       contactInfo: 'Mobile number',
-      dateOfBirth: 'Birth date',
-      gender: 'Gender',
       username: 'Username',
       password: 'Password',
       otp: 'Verification code',
       specialization: 'Specialization',
-      experience: 'Experience',
       role: 'Role'
     };
     return validationMessage(field, labels[fieldName] || 'This field');
@@ -206,6 +168,25 @@ export class RegisterComponent implements OnInit {
       return 'bg-emerald-500 text-white border-emerald-500 shadow-md shadow-emerald-500/30 scale-110';
     } else {
       return 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-400 border-gray-200 dark:border-gray-700 border-2';
+    }
+  }
+
+  /** Patients sign up in 3 steps; doctors have a 4th for their specialization */
+  get steps(): number[] {
+    return this.isDoctor ? [1, 2, 3, 4] : [1, 2, 3];
+  }
+
+  /** Width of the green progress line, as a percent of the track */
+  get progressWidth(): number {
+    return ((this.currentStep - 1) / (this.steps.length - 1)) * 93;
+  }
+
+  /** After the email step: doctors go on to their details, patients finish here */
+  private afterVerification() {
+    if (this.isDoctor) {
+      this.currentStep = 4;
+    } else {
+      this.complete();
     }
   }
 
@@ -280,8 +261,8 @@ export class RegisterComponent implements OnInit {
         if (verifiedEmail) {
           this.basicForm.patchValue({ email: verifiedEmail });
         }
-        this.currentStep = 4;
         this.showValidationErrors = false;
+        this.afterVerification();
       } else {
         this.showValidationErrors = true;
         this.markFormGroupTouched(this.verificationForm);
@@ -294,9 +275,6 @@ export class RegisterComponent implements OnInit {
     if (this.currentStep > 1) {
       this.currentStep -= 1;
       this.showValidationErrors = false;
-      if (this.currentStep === 1) {
-        // DOB picker is now handled by shared component
-      }
     }
   }
 
@@ -313,10 +291,7 @@ export class RegisterComponent implements OnInit {
   }
 
   stage4Valid(): boolean {
-    if (this.roleForm.value.role === 'DOCTOR') {
-      return this.doctorForm.valid;
-    }
-    return this.patientForm.valid;
+    return this.isDoctor ? this.doctorForm.valid : true;
   }
 
   togglePassword() {
@@ -351,14 +326,12 @@ export class RegisterComponent implements OnInit {
 
   complete() {
     // Validate all forms before proceeding
-    const currentForm = this.roleForm.value.role === 'DOCTOR' ? this.doctorForm : this.patientForm;
-
     if (!this.basicForm.valid || !this.isEmailVerified || !this.roleForm.valid || !this.stage4Valid()) {
       this.showValidationErrors = true;
       this.markFormGroupTouched(this.basicForm);
       this.markFormGroupTouched(this.verificationForm);
       this.markFormGroupTouched(this.roleForm);
-      this.markFormGroupTouched(currentForm);
+      if (this.isDoctor) this.markFormGroupTouched(this.doctorForm);
       return;
     }
     // Everything is valid: ask for consent; Continue in the pop-up submits
@@ -379,20 +352,13 @@ export class RegisterComponent implements OnInit {
       email: base.email!,
       firstName: base.firstName!,
       lastName: base.lastName!,
-      gender: base.gender || undefined,
-      contactInfo: base.contactInfo && base.contactInfo.trim() !== '+91 ' ? base.contactInfo : undefined,
-      dateOfBirth: base.dateOfBirth || undefined,
+      contactInfo: base.contactInfo.trim(),
       skipEmailVerification: this.isVerificationSkipped || undefined,
       ...this.consent,
     } as RegisterRequest & any;
 
     if (role === 'DOCTOR') {
-      const d = this.doctorForm.value;
-      payload.specialization = d.specialization || undefined;
-      // 'experience' is not part of backend RegisterRequest
-      // so we do not include it here to avoid JSON parse errors
-    } else {
-      payload.bloodGroup = this.patientForm.value.bloodGroup || undefined;
+      payload.specialization = this.doctorForm.value.specialization || undefined;
     }
 
     this.auth.register(payload).subscribe({
@@ -420,7 +386,7 @@ export class RegisterComponent implements OnInit {
     this.auth.startEmailVerification({
       name,
       email: email!,
-      mobileNumber: base.contactInfo && base.contactInfo.trim() !== '+91 ' ? base.contactInfo : undefined,
+      mobileNumber: base.contactInfo?.trim() || undefined,
     }).subscribe({
       next: (resp) => {
         this.verificationMessage = resp?.message || 'Verification code sent.';
@@ -463,9 +429,7 @@ export class RegisterComponent implements OnInit {
             this.verifiedEmail = verifiedEmail;
           }
           this.isVerificationSkipped = false;
-          setTimeout(() => {
-            this.currentStep = 4;
-          }, 800);
+          setTimeout(() => this.afterVerification(), 800);
         } else {
           this.verificationError = resp?.message || 'Verification failed';
           this.toast.showError(this.verificationError);
@@ -488,8 +452,8 @@ export class RegisterComponent implements OnInit {
     this.isEmailVerified = true;
     this.isVerificationSkipped = true;
     this.toast.showInfo('Email verification skipped.');
-    this.currentStep = 4;
     this.showValidationErrors = false;
+    this.afterVerification();
   }
 
   googleRole: 'PATIENT' | 'DOCTOR' = 'PATIENT';
