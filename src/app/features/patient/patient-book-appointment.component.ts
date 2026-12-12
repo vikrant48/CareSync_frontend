@@ -199,6 +199,12 @@ export class PatientBookAppointmentComponent {
     if (route.snapshot.queryParamMap.get('emergency') === '1') {
       setTimeout(() => this.openEmergencyModal());
     }
+    // Opened with a specialty already chosen (e.g. from the landing page's quick start)
+    const specialization = route.snapshot.queryParamMap.get('specialization')?.trim();
+    if (specialization) {
+      this.specializationFilter = specialization;
+      this.bookFilterValues = { ...this.bookFilterValues, specializationFilter: specialization };
+    }
     this.searchDoctors();
     // Hearts on the cards need to know which doctors are saved
     this.loadSaved(false);

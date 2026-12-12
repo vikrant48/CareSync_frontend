@@ -15,6 +15,14 @@ describe('AppValidators', () => {
     expect(run(v, 'abc')).toEqual({ phone: { digits: 10 } });
   });
 
+  it('a required phone rejects an empty value or a bare prefix', () => {
+    const v = AppValidators.phone(10, '91', true);
+    expect(run(v, '')).toEqual({ required: true });
+    expect(run(v, '+91 ')).toEqual({ required: true });
+    expect(run(v, '+91 98765 43210')).toBeNull();
+    expect(run(v, '+91 98765')).toEqual({ phone: { digits: 10 } });
+  });
+
   it('date rules compare against the local calendar date', () => {
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);

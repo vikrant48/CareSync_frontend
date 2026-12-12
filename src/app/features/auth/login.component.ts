@@ -5,13 +5,12 @@ import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../core/services/auth.service';
 import { LoginRequest, Role } from '../../core/models/auth.models';
 import { ToastService } from '../../core/services/toast.service';
-import { FeatureCarouselComponent } from './feature-carousel.component';
 import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, FeatureCarouselComponent],
+  imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './login.component.html',
 })
 export class LoginComponent {

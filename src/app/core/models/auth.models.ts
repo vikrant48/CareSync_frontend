@@ -34,12 +34,8 @@ export interface RegisterRequest {
   email: string;
   firstName: string;
   lastName: string;
-  dateOfBirth?: string; // ISO date string
-  contactInfo?: string; // phone or contact info
-  illnessDetails?: string; // patient-only
+  contactInfo: string; // mobile number, required at sign-up (saved to users.mobile_number)
   specialization?: string; // doctor-only
-  gender?: string; // gender field for both doctor and patient
-  bloodGroup?: string; // patient-only
   skipEmailVerification?: boolean;
   consentAccepted?: boolean;
   consentVersion?: string;
