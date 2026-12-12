@@ -21,7 +21,7 @@ export interface PlatformStats {
 export interface Testimonial {
   rating: number;
   comment: string;
-  /** First name and last initial ("Asha V."); null for anonymous reviews */
+  /** Full name ("Asha Verma"); null for anonymous reviews */
   reviewer: string | null;
   doctorName: string | null;
   doctorSpecialization: string | null;

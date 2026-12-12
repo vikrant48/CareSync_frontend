@@ -14,6 +14,7 @@ import {
 } from '../../core/services/platform-stats.service';
 import { SelectDropdownComponent } from '../../shared/select-dropdown.component';
 import { FeatureCarouselComponent } from './feature-carousel.component';
+import { PublicAssistantComponent } from './public-assistant.component';
 import { doctorDisplayName } from '../../shared/utils/doctor-name.util';
 
 type Need = 'consult' | 'lab' | 'records';
@@ -54,7 +55,14 @@ interface Faq {
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, SelectDropdownComponent, FeatureCarouselComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    RouterModule,
+    SelectDropdownComponent,
+    FeatureCarouselComponent,
+    PublicAssistantComponent,
+  ],
   templateUrl: './landing.component.html',
 })
 export class LandingComponent implements AfterViewInit {

@@ -99,10 +99,10 @@ export class FeatureCarouselComponent implements OnInit, OnDestroy {
     },
     {
       id: 'security',
-      title: 'Security & Compliance',
+      title: 'Security & Privacy',
       tabLabel: 'Security',
-      badge: 'HIPAA Vault',
-      description: 'HIPAA-compliant, end-to-end encrypted vaults protecting your sensitive diagnostic records.',
+      badge: 'Encrypted records',
+      description: 'Names, contact details and medical notes are encrypted in our database (AES-256-GCM), and only you and the doctors treating you can open your records.',
       icon: 'fa-solid fa-shield-halved',
       image: '/assets/features/security.png'
     },
