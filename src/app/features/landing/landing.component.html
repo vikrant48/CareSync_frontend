@@ -63,7 +63,7 @@
             </span>
             <span class="min-w-0">
               <span class="block text-xs sm:text-sm font-bold leading-tight text-emerald-950 dark:text-white">Secure &amp; Private</span>
-              <span class="block mt-0.5 text-[11px] sm:text-xs text-emerald-800/70 dark:text-emerald-100/70">HIPAA compliant</span>
+              <span class="block mt-0.5 text-[11px] sm:text-xs text-emerald-800/70 dark:text-emerald-100/70">AES-256 encrypted data</span>
             </span>
           </li>
           <li class="flex flex-col items-center justify-center gap-2 px-2 py-4 text-center rounded-xl bg-white/80 border border-emerald-200 dark:bg-[#0a2c27]/80 dark:border-emerald-500/25">
@@ -367,6 +367,10 @@
         <p class="mt-2 text-gray-600 dark:text-gray-400">Anything else is covered in the
           <a routerLink="/docs" class="font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">technical overview</a>.
         </p>
+        <button type="button" (click)="assistant.open('ask')"
+          class="mt-4 inline-flex items-center gap-2 h-10 px-4 rounded-xl border border-emerald-300 dark:border-emerald-800 text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40">
+          <i class="fa-solid fa-comments" aria-hidden="true"></i> Ask the assistant
+        </button>
       </div>
       <div class="divide-y divide-gray-200 dark:divide-gray-800 border-y border-gray-200 dark:border-gray-800">
         @for (faq of faqs; track faq.q) {
@@ -432,3 +436,6 @@
   <a routerLink="/register" class="flex-[2] btn-primary !bg-emerald-600 hover:!bg-emerald-700 !shadow-[0_10px_20px_-8px_rgba(5,150,105,0.35)] h-11 text-sm">Create free account</a>
 </div>
 }
+
+<!-- Ask CareSync: product questions and one-off report explanations, no login -->
+<app-public-assistant #assistant [stickyBarVisible]="showStickyBar"></app-public-assistant>
