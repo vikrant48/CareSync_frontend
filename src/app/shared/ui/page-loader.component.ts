@@ -13,7 +13,7 @@ import { CommonModule } from '@angular/common';
         <span class="caresync-loader__ring"></span>
         <span class="caresync-loader__ring caresync-loader__ring--inner"></span>
         <span class="caresync-loader__logo">
-          <img src="/logo-cross1.png" alt="" />
+          <img src="/logo-mark.webp" alt="" />
         </span>
       </div>
       <p class="caresync-loader__label">{{ label }}</p>

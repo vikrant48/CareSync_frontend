@@ -6,10 +6,10 @@ import { unsavedChangesGuard } from './core/guards/unsaved-changes.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
-  { path: 'home', canActivate: [guestGuard], title: 'CareSync · Doctors, lab tests and health records', loadComponent: () => import('./features/landing/landing.component').then((m) => m.LandingComponent) },
-  { path: 'login', canActivate: [guestGuard], loadComponent: () => import('./features/auth/login.component').then((m) => m.LoginComponent) },
+  { path: 'home', canActivate: [guestGuard], title: 'CareSync · Doctors, lab tests and health records', data: { description: 'Find verified doctors, book and pay online, consult by video, and keep prescriptions and lab reports in one place. Free to sign up; ask the CareSync assistant or try the lab report explainer without an account.' }, loadComponent: () => import('./features/landing/landing.component').then((m) => m.LandingComponent) },
+  { path: 'login', canActivate: [guestGuard], title: 'Log in · CareSync', data: { description: 'Log in to CareSync with your email and password or with Google to manage appointments, video visits and health records.' }, loadComponent: () => import('./features/auth/login.component').then((m) => m.LoginComponent) },
   { path: 'reset-password', loadComponent: () => import('./features/auth/reset-password.component').then((m) => m.ResetPasswordComponent) },
-  { path: 'register', canActivate: [guestGuard], loadComponent: () => import('./features/auth/register.component').then((m) => m.RegisterComponent) },
+  { path: 'register', canActivate: [guestGuard], title: 'Create a free account · CareSync', data: { description: 'Create a free CareSync account as a patient or a doctor. Book doctors online, consult by video and keep your health records in one place.' }, loadComponent: () => import('./features/auth/register.component').then((m) => m.RegisterComponent) },
   { path: 'auth/token-refresh', loadComponent: () => import('./features/auth/token-refresh.component').then((m) => m.TokenRefreshComponent) },
   { path: 'auth/session-expired', loadComponent: () => import('./features/auth/session-expired.component').then((m) => m.SessionExpiredComponent) },
 
@@ -115,6 +115,6 @@ export const routes: Routes = [
     ]
   },
 
-  { path: 'docs', title: 'CareSync · Technical overview', loadComponent: () => import('./features/docs/docs.component').then((m) => m.DocsComponent) },
+  { path: 'docs', title: 'CareSync · Technical overview', data: { description: 'How CareSync is built: Spring Boot and Angular, the AI booking agent and lab report explainer, system design, security and privacy.' }, loadComponent: () => import('./features/docs/docs.component').then((m) => m.DocsComponent) },
   { path: '**', loadComponent: () => import('./shared/not-found.component').then((m) => m.NotFoundComponent) }
 ];

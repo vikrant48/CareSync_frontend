@@ -26,6 +26,38 @@
   <meta name="twitter:description"
     content="Find verified doctors, book and pay online, consult by video, and keep your records in one place.">
   <meta name="twitter:image" content="https://caresync-vikrant.vercel.app/og-image.png">
+  <!-- Structured data: tells search engines and AI tools the site's name, logo and what it is. It is data, not a
+       script that runs, so the Content-Security-Policy doesn't block it. Facts only: no ratings or claims that the
+       site gives itself. No WebApplication item: Google requires a rating for it, so it would always show as an error.
+       The url is the site root, as Google asks for site names. Change the URLs if the site gets its own domain. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://caresync-vikrant.vercel.app/#organization",
+        "name": "CareSync",
+        "url": "https://caresync-vikrant.vercel.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://caresync-vikrant.vercel.app/icon-512.png",
+          "width": 512,
+          "height": 512
+        },
+        "description": "CareSync is a telehealth web app for patients and doctors in India, free to sign up: find a doctor, book and pay online, consult by video, and keep medical records, lab tests and vitals in one place."
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://caresync-vikrant.vercel.app/#website",
+        "name": "CareSync",
+        "url": "https://caresync-vikrant.vercel.app/",
+        "inLanguage": "en-IN",
+        "publisher": { "@id": "https://caresync-vikrant.vercel.app/#organization" }
+      }
+    ]
+  }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2563eb">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -35,6 +67,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <!-- Open the connection to the API while the app loads, so the first request (home page data) starts sooner -->
+  <link rel="preconnect" href="https://caresync-backend-aq8e.onrender.com" crossorigin>
   <!-- Display: Outfit · Body: Source Sans 3 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

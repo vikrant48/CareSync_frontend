@@ -10,3 +10,6 @@ Disallow: /auth/
 Disallow: /reset-password
 
 Sitemap: https://caresync-vikrant.vercel.app/sitemap.xml
+
+# Summary for AI assistants and LLM crawlers (llmstxt.org)
+# LLMs: https://caresync-vikrant.vercel.app/llms.txt

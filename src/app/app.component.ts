@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
 import { AuthService } from './core/services/auth.service';
 import { ThemeService } from './core/services/theme.service';
 import { BackendStatusService } from './core/services/backend-status.service';
+import { SeoService } from './core/services/seo.service';
 import { OfflineBannerComponent } from './shared/offline-banner.component';
 import { ConfirmDialogComponent } from './shared/ui/confirm-dialog.component';
 import { ToastContainerComponent } from './shared/toast-container.component';
@@ -35,7 +36,9 @@ export class AppComponent {
   );
   isBrowser = isPlatformBrowser(this.platformId);
 
-  constructor() { }
+  constructor() {
+    inject(SeoService).init();
+  }
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
