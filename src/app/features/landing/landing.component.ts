@@ -99,37 +99,37 @@ export class LandingComponent implements AfterViewInit {
     {
       icon: 'fa-solid fa-calendar-check',
       title: 'Book a specialist',
-      image: '/assets/features/ai-booking.png',
+      image: '/assets/features/ai-booking-192.webp',
       body: 'Filter doctors by specialty, gender and location. Fees and open slots are shown before you confirm.',
     },
     {
       icon: 'fa-solid fa-video',
       title: 'Video consultations',
-      image: '/assets/features/video-consulting.png',
+      image: '/assets/features/video-consulting-192.webp',
       body: 'Join from your browser, nothing to install. Your doctor sees your pre-visit answers before the call.',
     },
     {
       icon: 'fa-solid fa-flask-vial',
       title: 'Lab tests',
-      image: '/assets/features/ai-ready.png',
+      image: '/assets/features/ai-ready-192.webp',
       body: 'Book tests, track the booking, and find the report in your account when it is ready.',
     },
     {
       icon: 'fa-solid fa-file-medical',
       title: 'Reports and prescriptions',
-      image: '/assets/features/vision-scanner.png',
+      image: '/assets/features/vision-scanner-192.webp',
       body: 'Scan a prescription or lab report with the assistant. Medicines, doses and test values are read out for you.',
     },
     {
       icon: 'fa-solid fa-comments',
       title: 'Chat with your doctor',
-      image: '/assets/features/realtime-chat.png',
+      image: '/assets/features/realtime-chat-192.webp',
       body: 'Ask a follow-up question about an appointment without booking a new one.',
     },
     {
       icon: 'fa-solid fa-heart-pulse',
       title: 'Vitals over time',
-      image: '/assets/features/ai-summary.png',
+      image: '/assets/features/ai-summary-192.webp',
       body: 'Log blood pressure, sugar and weight, and see how they change between visits.',
     },
   ];

@@ -32,7 +32,7 @@ export class FeatureCarouselComponent implements OnInit, OnDestroy {
       badge: 'Multimodal AI',
       description: 'Upload or capture prescriptions & lab reports; Vision AI automatically extracts medications, dosages, & test values in seconds.',
       icon: 'fa-solid fa-eye',
-      image: '/assets/features/vision-scanner.png'
+      image: '/assets/features/vision-scanner-192.webp'
     },
     {
       id: 'voice-dictation',
@@ -41,7 +41,7 @@ export class FeatureCarouselComponent implements OnInit, OnDestroy {
       badge: 'Doctor Voice AI',
       description: 'Doctors speak consultation notes into a microphone; AI transcribes & structures them into Diagnosis, Prescription, & SOAP fields.',
       icon: 'fa-solid fa-microphone-lines',
-      image: '/assets/features/voice-dictation.png'
+      image: '/assets/features/voice-dictation-192.webp'
     },
     {
       id: 'ai-booking',
@@ -50,7 +50,7 @@ export class FeatureCarouselComponent implements OnInit, OnDestroy {
       badge: 'Smart Scheduling',
       description: '24/7 intelligent scheduling assistant parsing natural language to book specialist appointments in seconds.',
       icon: 'fa-solid fa-calendar-check',
-      image: '/assets/features/ai-booking.png'
+      image: '/assets/features/ai-booking-192.webp'
     },
     {
       id: 'ai-ready',
@@ -59,7 +59,7 @@ export class FeatureCarouselComponent implements OnInit, OnDestroy {
       badge: 'AI-assisted',
       description: 'Real-time symptom evaluation, intelligent appointment sorting, and automated patient triaging.',
       icon: 'fa-solid fa-brain',
-      image: '/assets/features/ai-ready.png'
+      image: '/assets/features/ai-ready-192.webp'
     },
     {
       id: 'realtime-chat',
@@ -68,7 +68,7 @@ export class FeatureCarouselComponent implements OnInit, OnDestroy {
       badge: 'Instant Messaging',
       description: 'Encrypted live chat connecting patients directly with dedicated medical providers for quick advice.',
       icon: 'fa-solid fa-comments',
-      image: '/assets/features/realtime-chat.png'
+      image: '/assets/features/realtime-chat-192.webp'
     },
     {
       id: 'ai-consulting',
@@ -77,7 +77,7 @@ export class FeatureCarouselComponent implements OnInit, OnDestroy {
       badge: 'Tele-Health HD',
       description: 'HD virtual video consultations enriched with real-time AI triage summaries and notes.',
       icon: 'fa-solid fa-video',
-      image: '/assets/features/ai-consulting.png'
+      image: '/assets/features/ai-consulting-192.webp'
     },
     {
       id: 'ai-summary',
@@ -86,7 +86,7 @@ export class FeatureCarouselComponent implements OnInit, OnDestroy {
       badge: 'Clinical AI',
       description: 'Automated longitudinal health record analysis, doctor note synthesis, and structured prescription breakdowns.',
       icon: 'fa-solid fa-file-waveform',
-      image: '/assets/features/ai-summary.png'
+      image: '/assets/features/ai-summary-192.webp'
     },
     {
       id: 'video-consulting',
@@ -95,7 +95,7 @@ export class FeatureCarouselComponent implements OnInit, OnDestroy {
       badge: 'Encrypted Stream',
       description: 'Ultra-low latency encrypted video sessions bridging specialists and patients globally.',
       icon: 'fa-solid fa-display',
-      image: '/assets/features/video-consulting.png'
+      image: '/assets/features/video-consulting-192.webp'
     },
     {
       id: 'security',
@@ -104,7 +104,7 @@ export class FeatureCarouselComponent implements OnInit, OnDestroy {
       badge: 'Encrypted records',
       description: 'Names, contact details and medical notes are encrypted in our database (AES-256-GCM), and only you and the doctors treating you can open your records.',
       icon: 'fa-solid fa-shield-halved',
-      image: '/assets/features/security.png'
+      image: '/assets/features/security-192.webp'
     },
     {
       id: 'unified-health',
@@ -113,7 +113,7 @@ export class FeatureCarouselComponent implements OnInit, OnDestroy {
       badge: 'Complete Sync',
       description: 'Centralized access to prescriptions, lab reports, and longitudinal health history in one click.',
       icon: 'fa-solid fa-notes-medical',
-      image: '/assets/features/unified-health.png'
+      image: '/assets/features/unified-health-192.webp'
     }
   ];
 
