@@ -41,6 +41,15 @@
             ]
         },
         {
+            "source": "/(main|chunk|polyfills|styles)-([A-Z0-9]+)\\.(js|css)",
+            "headers": [
+                {
+                    "key": "Cache-Control",
+                    "value": "public, max-age=31536000, immutable"
+                }
+            ]
+        },
+        {
             "source": "/docs/architecture.html",
             "headers": [
                 {
