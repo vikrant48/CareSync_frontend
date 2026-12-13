@@ -116,5 +116,5 @@ export const routes: Routes = [
   },
 
   { path: 'docs', title: 'CareSync · Technical overview', data: { description: 'How CareSync is built: Spring Boot and Angular, the AI booking agent and lab report explainer, system design, security and privacy.' }, loadComponent: () => import('./features/docs/docs.component').then((m) => m.DocsComponent) },
-  { path: '**', loadComponent: () => import('./shared/not-found.component').then((m) => m.NotFoundComponent) }
+  { path: '**', title: 'Page not found · CareSync', data: { noindex: true }, loadComponent: () => import('./shared/not-found.component').then((m) => m.NotFoundComponent) }
 ];
