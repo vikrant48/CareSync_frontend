@@ -5,6 +5,10 @@
   <meta charset="utf-8">
   <title>CareSync · Book doctors, video visits and health records</title>
   <base href="/">
+  <!-- Theme, home-page hero preload and SockJS shim, before the app starts (a file, not inline: the CSP blocks inline
+       scripts). Keep it above every stylesheet: a script waits for the stylesheets before it, and the hero preload
+       must not wait for Google Fonts. -->
+  <script src="boot.js"></script>
   <!-- What search results and link previews show (Google, Product Hunt, LinkedIn, WhatsApp, X). Previews don't run
        the app, so these must be here in the page itself. Absolute URLs: change them if the site gets its own domain. -->
   <!-- Google Search Console ownership check: keep it, or the site drops out of Search Console -->
@@ -75,8 +79,6 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
     rel="stylesheet">
-  <!-- Theme + SockJS shim before the app starts (a file, not inline: the CSP blocks inline scripts) -->
-  <script src="boot.js"></script>
 </head>
 
 <body class="dark:bg-gray-950 dark:text-white">
