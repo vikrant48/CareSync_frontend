@@ -1,28 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Public pages only. Change the address here and in robots.txt if the site moves to its own domain. -->
+<!-- Public pages only. Change the address here and in robots.txt if the site moves to its own domain.
+     lastmod: the date the page's content last really changed (Google trusts it only while it stays accurate);
+     update it when you change that page. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://caresync-vikrant.vercel.app/home</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://caresync-vikrant.vercel.app/docs</loc>
+    <lastmod>2026-11-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://caresync-vikrant.vercel.app/register</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://caresync-vikrant.vercel.app/login</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://caresync-vikrant.vercel.app/llms.txt</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.2</priority>
   </url>

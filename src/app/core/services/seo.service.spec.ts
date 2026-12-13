@@ -1,4 +1,8 @@
-import { canonicalPath } from './seo.service';
+import { Component } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { TestBed } from '@angular/core/testing';
+import { Router, provideRouter } from '@angular/router';
+import { DEFAULT_DESCRIPTION, SITE_URL, SeoService, canonicalPath } from './seo.service';
 
 describe('canonicalPath', () => {
   it('treats the site root as the home page', () => {
@@ -15,5 +19,67 @@ describe('canonicalPath', () => {
   it('keeps other paths as they are', () => {
     expect(canonicalPath('/register')).toBe('/register');
     expect(canonicalPath('/patient/reports')).toBe('/patient/reports');
+  });
+});
+
+@Component({ standalone: true, template: '' })
+class BlankPageComponent {}
+
+describe('SeoService', () => {
+  let router: Router;
+  let head: HTMLHeadElement;
+
+  const robots = () => head.querySelector('meta[name="robots"]')?.getAttribute('content') ?? null;
+  const canonical = () => head.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? null;
+  const description = () => head.querySelector('meta[name="description"]')?.getAttribute('content') ?? null;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([
+          { path: 'home', component: BlankPageComponent, data: { description: 'The home page' } },
+          { path: 'login', component: BlankPageComponent },
+          { path: '**', component: BlankPageComponent, data: { noindex: true } },
+        ]),
+      ],
+    });
+    head = TestBed.inject(DOCUMENT).head;
+    router = TestBed.inject(Router);
+    TestBed.inject(SeoService).init();
+  });
+
+  afterEach(() => {
+    head.querySelectorAll('meta[name="robots"], meta[name="description"], link[rel="canonical"]').forEach((el) => el.remove());
+  });
+
+  it('gives a real page its description and a canonical link, and no noindex', async () => {
+    await router.navigateByUrl('/home?ref=producthunt');
+
+    expect(description()).toBe('The home page');
+    expect(canonical()).toBe(SITE_URL + '/home');
+    expect(robots()).toBeNull();
+  });
+
+  it('falls back to the site description on a page without its own', async () => {
+    await router.navigateByUrl('/login');
+
+    expect(description()).toBe(DEFAULT_DESCRIPTION);
+    expect(canonical()).toBe(SITE_URL + '/login');
+  });
+
+  it('marks a wrong address noindex and gives it no canonical link', async () => {
+    await router.navigateByUrl('/home');
+    await router.navigateByUrl('/no-such-page');
+
+    expect(robots()).toBe('noindex');
+    expect(canonical()).toBeNull();
+  });
+
+  it('takes the noindex off again when the visitor moves on to a real page', async () => {
+    await router.navigateByUrl('/no-such-page');
+    await router.navigateByUrl('/home');
+
+    expect(robots()).toBeNull();
+    expect(canonical()).toBe(SITE_URL + '/home');
   });
 });
