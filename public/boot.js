@@ -4,7 +4,7 @@
 // Apply the saved theme before the first paint, so the page doesn't flash the wrong colours
 (function () {
   try {
-    var t = localStorage.getItem('theme') || 'dark';
+    var t = localStorage.getItem('theme') || 'light';
     if (t === 'system') {
       t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }

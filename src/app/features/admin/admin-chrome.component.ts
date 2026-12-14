@@ -176,7 +176,7 @@ export class AdminChromeComponent implements OnInit {
   @Input() blockedCount: number | null = null;
 
   menuOpen = false;
-  currentTheme: ThemeChoice = 'dark';
+  currentTheme: ThemeChoice = 'light';
 
   readonly navGroups: AdminNavGroup[] = [
     {

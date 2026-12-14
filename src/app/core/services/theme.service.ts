@@ -14,7 +14,7 @@ export class ThemeService {
 
   init() {
     if (!this.isBrowser) return;
-    const saved = (localStorage.getItem(this.storageKey) as Theme) || 'dark';
+    const saved = (localStorage.getItem(this.storageKey) as Theme) || 'light';
     this.apply(saved);
   }
 
@@ -25,8 +25,8 @@ export class ThemeService {
   }
 
   getTheme(): Theme {
-    if (!this.isBrowser) return 'dark';
-    return ((localStorage.getItem(this.storageKey) as Theme) || 'dark');
+    if (!this.isBrowser) return 'light';
+    return ((localStorage.getItem(this.storageKey) as Theme) || 'light');
   }
 
   private apply(theme: Theme) {
