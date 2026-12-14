@@ -389,11 +389,24 @@ export class PatientProfilePageComponent {
         }
         this.downloadingData = false;
       },
-      error: () => {
+      error: (err) => {
         this.downloadingData = false;
-        this.toast.showError('Could not prepare your data. Please try again.');
+        this.showExportError(err, 'Could not prepare your data. Please try again.');
       },
     });
+  }
+
+  /** Export errors arrive as a Blob: show the server's reason when there is one (e.g. the shared demo account). */
+  private async showExportError(err: any, fallback: string) {
+    let message = fallback;
+    if (err?.status === 403 && err?.error instanceof Blob) {
+      try {
+        message = JSON.parse(await err.error.text())?.error || fallback;
+      } catch {
+        // not JSON: keep the fallback
+      }
+    }
+    this.toast.showError(message);
   }
 
   /** The same export as the raw JSON file. */
@@ -411,9 +424,9 @@ export class PatientProfilePageComponent {
         this.downloadingData = false;
         this.toast.showSuccess('Your data has been downloaded');
       },
-      error: () => {
+      error: (err) => {
         this.downloadingData = false;
-        this.toast.showError('Could not prepare your data. Please try again.');
+        this.showExportError(err, 'Could not prepare your data. Please try again.');
       },
     });
   }
@@ -433,9 +446,9 @@ export class PatientProfilePageComponent {
         this.downloadingFhir = false;
         this.toast.showSuccess('Your health record has been downloaded');
       },
-      error: () => {
+      error: (err) => {
         this.downloadingFhir = false;
-        this.toast.showError('Could not prepare your health record. Please try again.');
+        this.showExportError(err, 'Could not prepare your health record. Please try again.');
       },
     });
   }

@@ -556,8 +556,10 @@ export class PatientEditPageComponent implements OnInit , HasUnsavedChanges {
           }
         }
         if (e && (e.status === 401 || e.status === 403)) {
-          this.error = 'Access denied. Please re-authenticate.';
-          this.toast.showError('Access denied. Please re-authenticate.');
+          // The server explains some refusals (e.g. the shared demo account cannot be changed)
+          const message = (e.status === 403 && e.error?.error) || 'Access denied. Please re-authenticate.';
+          this.error = message;
+          this.toast.showError(message);
           this.saving = false;
           return;
         }

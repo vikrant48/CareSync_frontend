@@ -116,5 +116,8 @@ export const routes: Routes = [
   },
 
   { path: 'docs', title: 'CareSync · Technical overview', data: { description: 'How CareSync is built: Spring Boot and Angular, the AI booking agent and lab report explainer, system design, security and privacy.' }, loadComponent: () => import('./features/docs/docs.component').then((m) => m.DocsComponent) },
+  { path: 'privacy', title: 'Privacy Policy · CareSync', data: { description: 'How CareSync collects, uses, shares and protects personal and health data, how long it is kept, and how to get a copy or ask for deletion.' }, loadComponent: () => import('./features/legal/privacy-policy.component').then((m) => m.PrivacyPolicyComponent) },
+  { path: 'terms', title: 'Terms of Use · CareSync', data: { description: 'The rules for using CareSync: not an emergency service, AI never diagnoses or prescribes, doctor verification, bookings, fees and refunds, and acceptable use.' }, loadComponent: () => import('./features/legal/terms-of-use.component').then((m) => m.TermsOfUseComponent) },
+  { path: 'contact', title: 'Contact · CareSync', data: { description: 'How to reach CareSync about privacy and data requests, account help, joining as a doctor or reporting a bug.' }, loadComponent: () => import('./features/legal/contact.component').then((m) => m.ContactComponent) },
   { path: '**', title: 'Page not found · CareSync', data: { noindex: true }, loadComponent: () => import('./shared/not-found.component').then((m) => m.NotFoundComponent) }
 ];

@@ -4,6 +4,7 @@ import { AuthService } from '../../core/services/auth.service';
 import { ConfirmService } from '../../core/services/confirm.service';
 import { ToastService } from '../../core/services/toast.service';
 import { SignedInDevice } from '../../core/models/auth.models';
+import { isDemoUsername } from '../../shared/demo-login.component';
 
 /**
  * Settings → Signed-in devices: the user's own sessions, with "Sign out" per device and "Sign out all other
@@ -26,6 +27,11 @@ import { SignedInDevice } from '../../core/models/auth.models';
           <p class="text-xs sm:text-sm text-muted">Where your account is signed in. Sign out anything you don't recognise.</p>
         </div>
       </div>
+
+      <p *ngIf="isDemo" class="flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2.5 text-xs sm:text-sm text-amber-800 dark:text-amber-200" role="note">
+        <i class="fa-solid fa-circle-info mt-0.5" aria-hidden="true"></i>
+        <span>This is a shared demo account, so its signed-in devices are hidden and cannot be signed out. Other visitors use it too.</span>
+      </p>
 
       <p *ngIf="loading()" class="text-xs text-muted">Loading your devices…</p>
       <p *ngIf="error()" class="text-xs text-rose-600 dark:text-rose-400" role="alert">{{ error() }}</p>
@@ -71,7 +77,13 @@ export class SignedInDevicesComponent implements OnInit {
   busy = signal(false);
   error = signal<string | null>(null);
 
+  readonly isDemo = isDemoUsername(this.auth.username());
+
   ngOnInit() {
+    if (this.isDemo) {
+      this.loading.set(false);
+      return;
+    }
     this.load();
   }
 
