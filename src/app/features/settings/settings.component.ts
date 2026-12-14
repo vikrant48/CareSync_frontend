@@ -230,7 +230,7 @@ export class SettingsComponent implements OnInit {
   private toast = inject(ToastService);
 
   private isBrowser: boolean;
-  currentTheme: 'dark' | 'light' | 'system' = 'dark';
+  currentTheme: 'dark' | 'light' | 'system' = 'light';
   notificationsEnabled: boolean = true;
   compactUI: boolean = false;
   emailUpdatesEnabled: boolean = true;
