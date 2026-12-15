@@ -1,9 +1,10 @@
 <div class="bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100" [ngClass]="showStickyBar ? 'pb-20 md:pb-0' : ''">
 
   <!-- Hero: brand, phone, feature carousel and trust badges (formerly the left panel of login / register) -->
-  <!-- At least one full screen under the 3.5rem header, content centred, so no other section peeks in below -->
+  <!-- At least one full screen under the 3.5rem header, content centred, so no other section peeks in below.
+       Capped at 60rem: Google renders in a very tall window, where a full-screen hero pushed the text out of view. -->
   <section #hero aria-labelledby="landing-title"
-    class="relative overflow-hidden flex flex-col justify-center min-h-[calc(100dvh-3.5rem)] border-b border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-[#0c3933]">
+    class="relative overflow-hidden flex flex-col justify-center min-h-[min(calc(100dvh-3.5rem),60rem)] border-b border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-[#0c3933]">
     <div class="container w-full mx-auto px-4 sm:px-6 pt-8 sm:pt-10 pb-8">
       <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
         <div>
