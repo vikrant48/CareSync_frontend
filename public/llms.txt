@@ -1,6 +1,6 @@
-# CareSync
+# Nadiva
 
-> CareSync is a telehealth web app for patients and doctors in India. Patients find a doctor, book and pay online, have a video consultation, chat with their doctor, and keep their medical records, lab tests and vitals in one place. It runs in the browser on a phone, tablet or computer; there is no app to install.
+> Nadiva is a telehealth web app for patients and doctors in India. Patients find a doctor, book and pay online, have a video consultation, chat with their doctor, and keep their medical records, lab tests and vitals in one place. It runs in the browser on a phone, tablet or computer; there is no app to install.
 
 Key facts:
 
@@ -9,21 +9,21 @@ Key facts:
 - A visit goes: booked, doctor accepts, pre-visit form, waiting room, video consultation, then the doctor writes and e-signs the medical record. Signed records can't be changed.
 - Video visits are encrypted in transit and are not recorded. Only the doctor and patient of the visit can join.
 - Patients can upload lab reports and get a plain-language explanation. Visitors can try this on the home page without an account; the file is used for that answer only and not stored.
-- Doctors are reviewed by the CareSync team and marked Verified once checked.
+- Doctors are reviewed by the Nadiva team and marked Verified once checked.
 - Names, mobile numbers, medical notes and chats are encrypted in the database (AES-256). Access to a patient's records is logged.
-- AI on CareSync reads and prepares; a person always confirms, pays or signs. The AI never diagnoses or prescribes.
-- CareSync is not an emergency service. In India, call 112 (ambulance 108; Tele-MANAS 14416 for mental health).
+- AI on Nadiva reads and prepares; a person always confirms, pays or signs. The AI never diagnoses or prescribes.
+- Nadiva is not an emergency service. In India, call 112 (ambulance 108; Tele-MANAS 14416 for mental health).
 - Not available: a mobile app, insurance claims, medicine delivery, home sample collection, SMS or WhatsApp reminders.
 
 ## Main pages
 
-- [Home](https://caresync-vikrant.vercel.app/home): what CareSync does, specialties, patient reviews, FAQ, and the "Ask CareSync" assistant for questions about the product
-- [Create an account](https://caresync-vikrant.vercel.app/register): free sign-up for patients and doctors
-- [Log in](https://caresync-vikrant.vercel.app/login): sign in with email and password or with Google
+- [Home](https://nadiva.vercel.app/home): what Nadiva does, specialties, patient reviews, FAQ, and the "Ask Nadiva" assistant for questions about the product
+- [Create an account](https://nadiva.vercel.app/register): free sign-up for patients and doctors
+- [Log in](https://nadiva.vercel.app/login): sign in with email and password or with Google
 
 ## Documentation
 
-- [Technical overview](https://caresync-vikrant.vercel.app/docs/caresync.md): the full technical write-up in Markdown (product, AI architecture, system design, security, privacy, testing). The same content is shown at [/docs](https://caresync-vikrant.vercel.app/docs).
+- [Technical overview](https://nadiva.vercel.app/docs/caresync.md): the full technical write-up in Markdown (product, AI architecture, system design, security, privacy, testing). The same content is shown at [/docs](https://nadiva.vercel.app/docs).
 
 ## Optional
 

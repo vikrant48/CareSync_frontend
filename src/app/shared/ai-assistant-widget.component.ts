@@ -100,7 +100,7 @@ const DOCTOR_SUGGESTIONS: ChatSuggestion[] = [
             <i class="fas fa-robot text-xl" aria-hidden="true"></i>
           </div>
           <div>
-            <h3 class="font-bold text-sm tracking-wide">{{ isDoctor() ? 'Clinical AI Assistant' : 'CareSync AI Assistant' }}</h3>
+            <h3 class="font-bold text-sm tracking-wide">{{ isDoctor() ? 'Clinical AI Assistant' : 'Nadiva AI Assistant' }}</h3>
             <div class="flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
               <span class="text-[10px] text-[var(--muted)] font-semibold">Online</span>
@@ -195,7 +195,7 @@ const DOCTOR_SUGGESTIONS: ChatSuggestion[] = [
               <i class="fas fa-robot text-xl" aria-hidden="true"></i>
             </div>
             <div>
-              <h3 class="font-bold text-sm sm:text-base tracking-wide">{{ isDoctor() ? 'Clinical AI Assistant' : 'CareSync AI Assistant' }}</h3>
+              <h3 class="font-bold text-sm sm:text-base tracking-wide">{{ isDoctor() ? 'Clinical AI Assistant' : 'Nadiva AI Assistant' }}</h3>
               <div class="flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                 <span class="text-[10px] text-[var(--muted)] font-semibold">Online</span>
@@ -443,9 +443,9 @@ const DOCTOR_SUGGESTIONS: ChatSuggestion[] = [
           <i class="fas fa-robot text-xs text-[var(--ai-accent)]" aria-hidden="true"></i>
         </div>
         <div class="bg-[var(--panel)] p-3.5 rounded-2xl rounded-tl-none shadow-md border border-[var(--border)] text-[var(--text)]">
-          <p class="text-sm" *ngIf="!isDoctor()">Hello! I'm your CareSync Assistant. Tell me what you need in your own words: I can find doctors, check open slots, book, move or cancel appointments (you confirm every change), and explain health topics.</p>
+          <p class="text-sm" *ngIf="!isDoctor()">Hello! I'm your Nadiva Assistant. Tell me what you need in your own words: I can find doctors, check open slots, book, move or cancel appointments (you confirm every change), and explain health topics.</p>
           <p class="text-sm" *ngIf="isDoctor()">Hello Doctor. I'm your clinical co-pilot. Pick a patient with &#64; and ask about their history, vitals, medicines or lab reports, or ask about your schedule. I cite the record and date for every fact, and I only see your own patients.</p>
-          <p class="text-[10px] text-[var(--muted)] mt-2 italic font-medium">{{ isDoctor() ? 'This AI assistant is for clinical guidance and does not replace medical evidence.' : 'CareSync AI can provide health guidance but is not a substitute for professional medical advice.' }}</p>
+          <p class="text-[10px] text-[var(--muted)] mt-2 italic font-medium">{{ isDoctor() ? 'This AI assistant is for clinical guidance and does not replace medical evidence.' : 'Nadiva AI can provide health guidance but is not a substitute for professional medical advice.' }}</p>
           
           <div class="flex flex-wrap gap-2 mt-3">
             <button 

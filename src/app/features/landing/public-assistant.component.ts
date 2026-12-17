@@ -57,7 +57,7 @@ export function answeredExchanges(messages: ChatItem[]): PublicAssistantTurn[] {
 }
 
 /**
- * "Ask CareSync" on the public home page, for visitors who are not logged in. Answers questions about CareSync
+ * "Ask Nadiva" on the public home page, for visitors who are not logged in. Answers questions about Nadiva
  * and explains one lab report in plain words. Nothing is kept: the conversation lives only in this page and the
  * uploaded file is read once by the server and not saved.
  */
@@ -74,7 +74,7 @@ export function answeredExchanges(messages: ChatItem[]): PublicAssistantTurn[] {
       class="fixed right-4 md:right-6 md:bottom-6 z-[60] inline-flex items-center gap-2 h-12 pl-4 pr-5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-[0_12px_28px_-10px_rgba(5,150,105,0.6)] focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300 transition-colors motion-reduce:transition-none"
       [ngClass]="stickyBarVisible ? 'bottom-[calc(5.25rem+env(safe-area-inset-bottom,0px))]' : 'bottom-4'">
       <i class="fa-solid" [class.fa-comments]="!isOpen()" [class.fa-xmark]="isOpen()" aria-hidden="true"></i>
-      <span>{{ isOpen() ? 'Close' : 'Ask CareSync' }}</span>
+      <span>{{ isOpen() ? 'Close' : 'Ask Nadiva' }}</span>
     </button>
     }
 
@@ -95,8 +95,8 @@ export function answeredExchanges(messages: ChatItem[]): PublicAssistantTurn[] {
 
       <header class="flex items-start justify-between gap-3 px-4 pt-4 pb-3 border-b border-gray-200 dark:border-gray-800">
         <div>
-          <h2 id="public-assistant-title" class="text-base font-bold text-gray-900 dark:text-white">Ask CareSync</h2>
-          <p class="text-xs text-gray-500 dark:text-gray-400">Questions about CareSync, or a lab report in plain words</p>
+          <h2 id="public-assistant-title" class="text-base font-bold text-gray-900 dark:text-white">Ask Nadiva</h2>
+          <p class="text-xs text-gray-500 dark:text-gray-400">Questions about Nadiva, or a lab report in plain words</p>
         </div>
         <div class="flex shrink-0 items-center gap-1">
           <!-- On phones the panel already fills the screen, so expanding is offered from tablet width up -->
@@ -129,7 +129,7 @@ export function answeredExchanges(messages: ChatItem[]): PublicAssistantTurn[] {
       @if (mode() === 'ask') {
       <div #messageList class="flex-1 overflow-y-auto px-4 py-3 space-y-3" aria-live="polite">
         @if (messages().length === 0) {
-        <p class="text-sm text-gray-600 dark:text-gray-400">Hi! I can tell you how CareSync works: booking, payments, video visits, records and privacy. Try one of these:</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400">Hi! I can tell you how Nadiva works: booking, payments, video visits, records and privacy. Try one of these:</p>
         <div class="flex flex-wrap gap-2">
           @for (q of starters; track q) {
           <button type="button" (click)="send(q)" [disabled]="busy()"
@@ -189,10 +189,10 @@ export function answeredExchanges(messages: ChatItem[]): PublicAssistantTurn[] {
 
       <form class="px-4 pt-2 pb-3 border-t border-gray-200 dark:border-gray-800" (ngSubmit)="send(draft)">
         <div class="flex items-end gap-2">
-          <label for="public-assistant-input" class="sr-only">Your question about CareSync</label>
+          <label for="public-assistant-input" class="sr-only">Your question about Nadiva</label>
           <textarea #input id="public-assistant-input" name="question" rows="1" [(ngModel)]="draft"
             [attr.maxlength]="limits.maxMessageLength" (keydown.enter)="onEnter($event)"
-            placeholder="Ask about CareSync..."
+            placeholder="Ask about Nadiva..."
             class="flex-1 resize-none max-h-28 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
           <button type="submit" [disabled]="busy() || !draft.trim()" aria-label="Send"
             class="shrink-0 w-10 h-10 inline-flex items-center justify-center rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white disabled:opacity-50">

@@ -1,9 +1,9 @@
-# CareSync Frontend
+# Nadiva Frontend
 
-Angular 19 single-page app for CareSync, a healthcare platform with patient, doctor and admin portals in one codebase.
+Angular 19 single-page app for Nadiva, a healthcare platform with patient, doctor and admin portals in one codebase.
 
-- **Live app:** https://caresync-vikrant.vercel.app/
-- **Architecture, security and design docs:** https://caresync-vikrant.vercel.app/docs
+- **Live app:** https://nadiva.vercel.app/
+- **Architecture, security and design docs:** https://nadiva.vercel.app/docs
 
 ## Features
 
@@ -24,7 +24,7 @@ npm install
 npm start
 ```
 
-`npm start` and `npm run build` first generate `src/environments/` from `.env` via `scripts/set-env.js`. The app needs the CareSync backend API running.
+`npm start` and `npm run build` first generate `src/environments/` from `.env` via `scripts/set-env.js`. The app needs the Nadiva backend API running.
 
 ## Build
 

@@ -304,7 +304,7 @@ export interface PaymentDetails {
               <p class="text-xs text-[var(--muted)]">Pay securely using your Credit or Debit Card</p>
             </div>
 
-            <p *ngIf="isGateway()" class="text-[11px] text-[var(--muted)] flex items-center gap-1.5"><i class="fa-solid fa-lock text-[var(--primary)]" aria-hidden="true"></i> You will enter your card details in the secure Razorpay window. CareSync never sees your card number.</p>
+            <p *ngIf="isGateway()" class="text-[11px] text-[var(--muted)] flex items-center gap-1.5"><i class="fa-solid fa-lock text-[var(--primary)]" aria-hidden="true"></i> You will enter your card details in the secure Razorpay window. Nadiva never sees your card number.</p>
             <div *ngIf="!isGateway()" class="bg-[var(--panel)] border border-[var(--border)] rounded-xl p-4 space-y-3.5">
               <div>
                 <label class="block text-[11px] font-bold text-[var(--muted)] mb-1" for="payment-popup-card-number-1">Card Number</label>
@@ -665,14 +665,14 @@ export class PaymentPopupComponent implements OnDestroy, OnChanges {
   }
 
   get qrCodeUrl(): string {
-    const upi = `upi://pay?pa=${encodeURIComponent(this.merchantUpiId)}&pn=CareSync&am=${this.amount}&cu=INR`;
+    const upi = `upi://pay?pa=${encodeURIComponent(this.merchantUpiId)}&pn=Nadiva&am=${this.amount}&cu=INR`;
     return `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upi)}`;
   }
 
   downloadQR() {
     const link = document.createElement('a');
     link.href = this.qrCodeUrl;
-    link.download = 'caresync-upi-qr.png';
+    link.download = 'nadiva-upi-qr.png';
     link.target = '_blank';
     link.click();
     this.toast.showSuccess('QR Code download started');
@@ -895,7 +895,7 @@ export class PaymentPopupComponent implements OnDestroy, OnChanges {
           upiId: response.paidVia === 'RAZORPAY' ? undefined : this.upiId,
           methodLabel: response.gatewayMethod,
           paidAt: new Date().toISOString(),
-          paidTo: response.paidVia === 'RAZORPAY' ? 'CareSync (via Razorpay)' : this.merchantUpiId
+          paidTo: response.paidVia === 'RAZORPAY' ? 'Nadiva (via Razorpay)' : this.merchantUpiId
         };
         this.showSuccessModal.set(true);
         this.isVisible = false;

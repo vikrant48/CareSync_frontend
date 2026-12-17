@@ -46,7 +46,7 @@ import { extractApiError } from './utils/api-error.util';
             <p class="text-[11px] font-semibold text-amber-800 dark:text-amber-200">{{ explanation()?.note }}</p>
           </div>
           <p *ngIf="explanation()?.explainedAt" class="text-[10px] text-[var(--muted)]">
-            Explained by CareSync AI on {{ explanation()?.explainedAt | date:'d MMM y' }}
+            Explained by Nadiva AI on {{ explanation()?.explainedAt | date:'d MMM y' }}
           </p>
         </div>
       </div>

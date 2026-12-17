@@ -7,13 +7,13 @@ describe('answeredExchanges', () => {
       { role: 'assistant', text: 'This sounds urgent.', emergency: { level: 'EMERGENCY', category: 'MEDICAL', title: '', message: '', contacts: [], emergencyBooking: false } },
       { role: 'user', text: 'What does it cost?' },
       { role: 'assistant', text: 'The assistant is unavailable right now.', failed: true },
-      { role: 'user', text: 'What is CareSync?' },
+      { role: 'user', text: 'What is Nadiva?' },
       { role: 'assistant', text: 'A telehealth app.' },
       { role: 'user', text: 'still waiting for an answer' },
     ];
 
     expect(answeredExchanges(messages)).toEqual([
-      { role: 'user', text: 'What is CareSync?' },
+      { role: 'user', text: 'What is Nadiva?' },
       { role: 'assistant', text: 'A telehealth app.' },
     ]);
   });

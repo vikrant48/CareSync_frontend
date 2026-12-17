@@ -17,7 +17,7 @@ import { CommonModule } from '@angular/common';
         </span>
       </div>
       <p class="caresync-loader__label">{{ label }}</p>
-      <p *ngIf="!compact" class="caresync-loader__brand">CareSync</p>
+      <p *ngIf="!compact" class="caresync-loader__brand">Nadiva</p>
     </div>
   `,
   styles: [`

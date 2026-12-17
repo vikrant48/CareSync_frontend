@@ -84,7 +84,7 @@ interface AdminNavGroup {
       <div class="h-14 shrink-0 flex items-center gap-2.5 px-4 border-b border-[var(--border)]">
         <img src="/logo-mark.webp" alt="" class="w-8 h-8 object-contain" />
         <div class="min-w-0">
-          <div class="text-sm font-bold leading-tight">CareSync Admin</div>
+          <div class="text-sm font-bold leading-tight">Nadiva Admin</div>
           <div class="text-[10px] text-[var(--muted)] leading-tight">System management</div>
         </div>
         <button type="button" (click)="menuOpen = false" aria-label="Close menu"

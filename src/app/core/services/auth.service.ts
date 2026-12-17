@@ -87,7 +87,7 @@ export class AuthService {
     return this.http.post<AuthenticationResponse>(`${this.baseUrl}/api/auth/login/verify-code`, { challengeId, code });
   }
 
-  /** Consent is only needed when the Google account has no CareSync account yet (sign-up). */
+  /** Consent is only needed when the Google account has no Nadiva account yet (sign-up). */
   loginWithGoogle(idToken: string, role?: string, consent?: SignUpConsent) {
     return this.http.post<AuthenticationResponse>(`${this.baseUrl}/api/auth/google`, { idToken, role, ...consent });
   }

@@ -55,7 +55,7 @@ export interface AppShellTab {
         </nav>
 
         <div class="mt-auto px-4 py-3 border-t border-gray-200 dark:border-gray-700/80 flex-shrink-0 text-xs text-gray-500 dark:text-gray-400">
-          © 2026 CareSync. All rights reserved.
+          © 2026 Nadiva. All rights reserved.
         </div>
       </aside>
 

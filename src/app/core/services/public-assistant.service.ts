@@ -45,7 +45,7 @@ export function reportFileProblem(file: File | null | undefined): string | null 
 }
 
 /**
- * The assistant on the public home page (no login): questions about CareSync, and a one-off plain-language
+ * The assistant on the public home page (no login): questions about Nadiva, and a one-off plain-language
  * explanation of a lab report. The conversation is kept only in the page, never stored.
  */
 @Injectable({ providedIn: 'root' })

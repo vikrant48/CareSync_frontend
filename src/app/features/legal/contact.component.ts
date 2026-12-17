@@ -21,7 +21,7 @@ import { CONTACT_EMAIL } from './legal-info';
       </div>
 
       <p>
-        CareSync is built and run by one person, so messages are read by the developer of CareSync. We usually reply
+        Nadiva is built and run by one person, so messages are read by the developer of Nadiva. We usually reply
         within a few days.
       </p>
 
@@ -36,7 +36,7 @@ import { CONTACT_EMAIL } from './legal-info';
 
         <h3>Privacy and data requests</h3>
         <p>
-          Asking what data CareSync holds about you, correcting it, withdrawing your consent or deleting your account.
+          Asking what data Nadiva holds about you, correcting it, withdrawing your consent or deleting your account.
           Patients can also download their own data at any time from their profile ("Download My Data"). The
           <a routerLink="/privacy">Privacy Policy</a> explains what we keep and why.
         </p>
@@ -50,7 +50,7 @@ import { CONTACT_EMAIL } from './legal-info';
         <h3>Doctors who want to join</h3>
         <p>
           <a routerLink="/register">Sign up as a Doctor</a>, verify your email, then add your specialty, fees, schedule
-          and qualifications. The CareSync team reviews your details and marks you as Verified once they are checked.
+          and qualifications. The Nadiva team reviews your details and marks you as Verified once they are checked.
           Contact us if you have questions about the review.
         </p>
 
@@ -64,9 +64,9 @@ import { CONTACT_EMAIL } from './legal-info';
       <section aria-labelledby="ct-safe">
         <h2 id="ct-safe">Keep your message safe</h2>
         <ul>
-          <li>Never send your password or a one-time code. CareSync will never ask for them.</li>
+          <li>Never send your password or a one-time code. Nadiva will never ask for them.</li>
           <li>Do not send medical reports or other health details by email. Your records are already in your account.</li>
-          <li>We cannot answer medical questions. For those, book a doctor on CareSync.</li>
+          <li>We cannot answer medical questions. For those, book a doctor on Nadiva.</li>
         </ul>
       </section>
 

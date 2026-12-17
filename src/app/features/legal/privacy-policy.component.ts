@@ -13,21 +13,21 @@ import { LegalPageComponent } from './legal-page.component';
   template: `
     <app-legal-page heading="Privacy Policy">
       <div class="mb-6 rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-700 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300">
-        <p>This policy describes how CareSync handles data today. It has not yet been reviewed by a lawyer.</p>
+        <p>This policy describes how Nadiva handles data today. It has not yet been reviewed by a lawyer.</p>
       </div>
 
       <p>
-        This page explains what CareSync collects about you, why, who receives it, how long it is kept and what you
-        can do about it. It is written with India's Digital Personal Data Protection Act, 2023 in mind. CareSync does
+        This page explains what Nadiva collects about you, why, who receives it, how long it is kept and what you
+        can do about it. It is written with India's Digital Personal Data Protection Act, 2023 in mind. Nadiva does
         not claim compliance with that Act or with any other law, standard or certification.
       </p>
 
       <section aria-labelledby="pp-who">
-        <h2 id="pp-who">Who runs CareSync</h2>
+        <h2 id="pp-who">Who runs Nadiva</h2>
         <p>
-          CareSync is a telehealth web app for patients and doctors in India. It is built and maintained by
+          Nadiva is a telehealth web app for patients and doctors in India. It is built and maintained by
           Vikrant Chauhan, an individual developer, not a hospital or a clinic. In this policy, "we" means the person
-          who runs CareSync.
+          who runs Nadiva.
         </p>
       </section>
 
@@ -36,9 +36,9 @@ import { LegalPageComponent } from './legal-page.component';
         <ul>
           <li>We collect what is needed to run your account, your appointments, your records and your payments.</li>
           <li>Names, mobile numbers, medical notes and chats are encrypted in our database (AES-256).</li>
-          <li>Your records can be opened by you, by doctors you have booked a visit with, and by CareSync administrators. Every access is logged.</li>
+          <li>Your records can be opened by you, by doctors you have booked a visit with, and by Nadiva administrators. Every access is logged.</li>
           <li>Outside services receive only what their job needs. Payment and email services never receive health data.</li>
-          <li>AI on CareSync reads and prepares; a person always confirms. The AI never diagnoses or prescribes.</li>
+          <li>AI on Nadiva reads and prepares; a person always confirms. The AI never diagnoses or prescribes.</li>
           <li>Video visits are not recorded.</li>
           <li>Patients can download their data at any time.</li>
         </ul>
@@ -56,7 +56,7 @@ import { LegalPageComponent } from './legal-page.component';
         </p>
         <p>
           Doctors also add their specialty, qualifications, fees and schedule, and upload certificates so that the
-          CareSync team can review them.
+          Nadiva team can review them.
         </p>
 
         <h3>Health information</h3>
@@ -69,14 +69,14 @@ import { LegalPageComponent } from './legal-page.component';
 
         <h3>Payments</h3>
         <p>
-          The amount, status and payment references of each booking, and refunds. CareSync never stores full card
+          The amount, status and payment references of each booking, and refunds. Nadiva never stores full card
           numbers or CVV: you type card and UPI details into Razorpay's own payment window. Your UPI ID and the last four
           digits of your card are kept to show your payment history.
         </p>
 
         <h3>Messages and AI</h3>
         <p>
-          Chat messages between you and your doctor about an appointment, your messages to the CareSync AI assistant,
+          Chat messages between you and your doctor about an appointment, your messages to the Nadiva AI assistant,
           saved AI chats, and files you ask the AI to explain. For each AI request we log the model used, its size in
           tokens and how long it took, together with the text of the request and answer (the text is cleared after 30
           days; see "How long we keep data").
@@ -92,7 +92,7 @@ import { LegalPageComponent } from './legal-page.component';
         <h3>In your browser</h3>
         <p>
           The app keeps your sign-in, your settings (such as light or dark theme), unfinished pre-visit form drafts and
-          the home-page assistant conversation in your browser's storage. CareSync does not use advertising or
+          the home-page assistant conversation in your browser's storage. Nadiva does not use advertising or
           analytics trackers. On a shared device, log out when you finish.
         </p>
       </section>
@@ -118,7 +118,7 @@ import { LegalPageComponent } from './legal-page.component';
         <ul>
           <li><strong>You.</strong> A patient sees only their own records.</li>
           <li><strong>Your doctors.</strong> A doctor can open a patient's records only while treating them, which means the patient has an appointment with that doctor that was not rejected or cancelled. A record the doctor has not yet signed is visible only to the doctor who is writing it.</li>
-          <li><strong>CareSync administrators,</strong> the people who run CareSync, for support, doctor verification and keeping the service safe.</li>
+          <li><strong>Nadiva administrators,</strong> the people who run Nadiva, for support, doctor verification and keeping the service safe.</li>
         </ul>
         <p>
           Every request to patient data is recorded in the audit trail, including refused ones. For doctors, the
@@ -129,18 +129,18 @@ import { LegalPageComponent } from './legal-page.component';
 
       <section aria-labelledby="pp-services">
         <h2 id="pp-services">Outside services we use</h2>
-        <p>CareSync relies on a few outside services. Each one receives only what its job needs.</p>
+        <p>Nadiva relies on a few outside services. Each one receives only what its job needs.</p>
         <ul>
-          <li><strong>Neon (database):</strong> stores all records. Health fields are encrypted with AES-256-GCM before they leave the CareSync server, and Neon never receives the encryption key.</li>
+          <li><strong>Neon (database):</strong> stores all records. Health fields are encrypted with AES-256-GCM before they leave the Nadiva server, and Neon never receives the encryption key.</li>
           <li><strong>Redis (cache):</strong> short-term data such as slot holds, usage limits and AI chat memory. Values are encrypted, and AI chat memory expires after 24 hours.</li>
           <li><strong>Supabase Storage (files):</strong> the files you upload, such as medical files, certificates and profile pictures, in a private store. Files open only through links that expire within minutes, or through a download that checks your access again.</li>
           <li><strong>Groq (text AI):</strong> the messages you type to the AI and the minimum facts it needs to answer (for example name, age, gender and vitals; for a doctor, finalised visit notes of their own patient). It never receives your phone number, email, address, date of birth or anything about other patients.</li>
-          <li><strong>Google Gemini (reading PDFs and images):</strong> only the file you asked it to explain or scan. For administrators, doctors' certificates already stored in CareSync.</li>
+          <li><strong>Google Gemini (reading PDFs and images):</strong> only the file you asked it to explain or scan. For administrators, doctors' certificates already stored in Nadiva.</li>
           <li><strong>Razorpay (payments and refunds):</strong> the amount, currency, an internal receipt number and a general description such as "Appointment Booking Payment". It never receives the reason for your visit or any health data.</li>
           <li><strong>LiveKit (video):</strong> live audio and video during the visit, a room name made of the appointment number and a random id, and each participant's id and display name. Visits are not recorded.</li>
           <li><strong>Resend (email):</strong> your email address, name, one-time codes and new-device alerts. We send only account-security emails; appointment updates stay inside the app.</li>
-          <li><strong>Google sign-in:</strong> only if you choose it, to check the sign-in token Google gives us. Google receives no health data from CareSync.</li>
-          <li><strong>Render and Vercel (hosting):</strong> Render runs the CareSync server, which processes requests in memory; its logs never contain what you typed or uploaded. Vercel serves the web app's files and receives no patient data.</li>
+          <li><strong>Google sign-in:</strong> only if you choose it, to check the sign-in token Google gives us. Google receives no health data from Nadiva.</li>
+          <li><strong>Render and Vercel (hosting):</strong> Render runs the Nadiva server, which processes requests in memory; its logs never contain what you typed or uploaded. Vercel serves the web app's files and receives no patient data.</li>
         </ul>
         <p>
           For the technical detail, see
@@ -152,14 +152,14 @@ import { LegalPageComponent } from './legal-page.component';
       <section aria-labelledby="pp-ai">
         <h2 id="pp-ai">AI features</h2>
         <p>
-          AI on CareSync reads and prepares; a person always confirms, pays or signs. The AI never diagnoses or
-          prescribes, and its answers are labelled. Before every AI step that reads your data, CareSync checks that you
+          AI on Nadiva reads and prepares; a person always confirms, pays or signs. The AI never diagnoses or
+          prescribes, and its answers are labelled. Before every AI step that reads your data, Nadiva checks that you
           are allowed to see that data. AI features have usage limits per user, and every AI call is logged.
         </p>
 
         <h3>The assistant on the home page</h3>
         <p>
-          Visitors can ask the "Ask CareSync" assistant questions about CareSync, or have one lab report explained,
+          Visitors can ask the "Ask Nadiva" assistant questions about Nadiva, or have one lab report explained,
           without an account. The conversation stays in your browser, and the call is logged without its text. A
           report you upload there is used for that answer only and is not stored. Your IP address is used to apply an
           hourly limit per visitor. Please do not type your name, phone number or other personal details into it.
@@ -228,7 +228,7 @@ import { LegalPageComponent } from './legal-page.component';
 
       <section aria-labelledby="pp-adults">
         <h2 id="pp-adults">Children</h2>
-        <p>CareSync is meant for adults (18 and over). Please do not create an account for a child.</p>
+        <p>Nadiva is meant for adults (18 and over). Please do not create an account for a child.</p>
       </section>
 
       <section aria-labelledby="pp-changes">

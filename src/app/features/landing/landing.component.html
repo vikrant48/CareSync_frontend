@@ -41,7 +41,7 @@
 
         <div class="relative flex justify-center">
           <!-- Phones get the 640 px file; keep srcset/sizes the same as the early fetch in public/boot.js -->
-          <img src="/assets/hero-video-call.webp" alt="A CareSync video consultation on a phone"
+          <img src="/assets/hero-video-call.webp" alt="A Nadiva video consultation on a phone"
             srcset="/assets/hero-video-call-640.webp 640w, /assets/hero-video-call.webp 840w"
             sizes="(min-width: 640px) 420px, 360px"
             width="840" height="768" fetchpriority="high"
@@ -86,11 +86,11 @@
     </div>
   </section>
 
-  <!-- Why CareSync: live platform totals (falls back to product facts if they cannot be loaded) -->
+  <!-- Why Nadiva: live platform totals (falls back to product facts if they cannot be loaded) -->
   <section aria-labelledby="why-title" class="py-14 sm:py-16 border-b border-gray-200 dark:border-gray-800">
     <div class="container mx-auto px-4 sm:px-6">
       <div class="text-center">
-        <h2 id="why-title" class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">Why patients and doctors choose CareSync</h2>
+        <h2 id="why-title" class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">Why patients and doctors choose Nadiva</h2>
         <span class="mx-auto mt-3 block h-1 w-12 rounded-full bg-emerald-500" aria-hidden="true"></span>
         <p class="mt-3 text-gray-600 dark:text-gray-400">{{ statsFailed ? 'What every account comes with.' : 'Live totals, updated every few minutes.' }}</p>
       </div>
@@ -412,7 +412,7 @@
   <footer class="border-t border-gray-200 dark:border-gray-800">
     <div class="container mx-auto px-4 sm:px-6 py-10 grid gap-8 sm:grid-cols-[1.5fr_1fr_1fr]">
       <div>
-        <p class="font-display text-lg font-bold text-gray-900 dark:text-white">CareSync</p>
+        <p class="font-display text-lg font-bold text-gray-900 dark:text-white">Nadiva</p>
         <p class="mt-2 max-w-sm text-sm text-gray-600 dark:text-gray-400">Appointments, consultations, lab tests and health records for patients and doctors.</p>
       </div>
       <nav aria-label="Account">
@@ -434,7 +434,7 @@
         </ul>
       </nav>
     </div>
-    <p class="container mx-auto px-4 sm:px-6 pb-8 text-xs text-gray-500 dark:text-gray-400">© {{ year }} CareSync. Not for emergencies: call 112.</p>
+    <p class="container mx-auto px-4 sm:px-6 pb-8 text-xs text-gray-500 dark:text-gray-400">© {{ year }} Nadiva. Not for emergencies: call 112.</p>
   </footer>
 </div>
 
@@ -446,5 +446,5 @@
 </div>
 }
 
-<!-- Ask CareSync: product questions and one-off report explanations, no login -->
+<!-- Ask Nadiva: product questions and one-off report explanations, no login -->
 <app-public-assistant #assistant [stickyBarVisible]="showStickyBar"></app-public-assistant>

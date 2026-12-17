@@ -1,8 +1,8 @@
-# CareSync: Technical Overview
+# Nadiva: Technical Overview
 
-CareSync is an **AI-first telehealth platform** for patients, doctors and admins: a tool-calling AI agent for booking, a clinical co-pilot and voice-to-SOAP for doctors, document reading with vision models, plus appointment booking with online payment, video consultations, medical records and lab tests. This page explains **what it is built with, how it works and how it is secured**, for reviewers who want to understand the engineering without reading the source. Short screen recordings from the running app appear next to the features they show.
+Nadiva is an **AI-first telehealth platform** for patients, doctors and admins: a tool-calling AI agent for booking, a clinical co-pilot and voice-to-SOAP for doctors, document reading with vision models, plus appointment booking with online payment, video consultations, medical records and lab tests. This page explains **what it is built with, how it works and how it is secured**, for reviewers who want to understand the engineering without reading the source. Short screen recordings from the running app appear next to the features they show.
 
-> **Live app:** [caresync-vikrant.vercel.app](https://caresync-vikrant.vercel.app/) · Built and maintained by **Vikrant Chauhan** · Source code is private; a walkthrough is available on request.
+> **Live app:** [nadiva.vercel.app](https://nadiva.vercel.app/) · Built and maintained by **Vikrant Chauhan** · Source code is private; a walkthrough is available on request.
 
 ---
 
@@ -44,7 +44,7 @@ CareSync is an **AI-first telehealth platform** for patients, doctors and admins
 One real appointment, recorded end to end in the running app (sped up 1.5x). Every AI step is a draft that a person reviews, confirms or signs.
 
 <figure class="docs-video">
-  <video src="/docs/media/care-journey.mp4" poster="/docs/media/care-journey.png" controls muted playsinline preload="metadata" aria-label="Screen recording of a full CareSync care journey from doctor search to feedback"></video>
+  <video src="/docs/media/care-journey.mp4" poster="/docs/media/care-journey.png" controls muted playsinline preload="metadata" aria-label="Screen recording of a full Nadiva care journey from doctor search to feedback"></video>
   <figcaption>Recorded in the app: AI doctor search → booking with demo payment → AI pre-visit brief → AI-drafted intake → consultation and chat → AI SOAP draft → e-signature → AI after-visit summary → feedback.</figcaption>
 </figure>
 
@@ -101,7 +101,7 @@ flowchart LR
     subgraph ADM["Admin"]
         A1["Certificate check<br/>(vision)"]
     end
-    PAT --> CORE["CareSync AI layer<br/>agent loop · tools · guardrails · audit"]
+    PAT --> CORE["Nadiva AI layer<br/>agent loop · tools · guardrails · audit"]
     DOC --> CORE
     ADM --> CORE
     CORE --> G["Groq<br/>gpt-oss-120b · gpt-oss-20b"]
@@ -320,7 +320,7 @@ flowchart LR
     CERT --> ADMIN["Admin decides<br/>(AI never verifies a doctor)"]
 ```
 
-- Certificates are read only from files already in CareSync storage, never from a link a user typed, which removes a server-side request forgery risk.
+- Certificates are read only from files already in Nadiva storage, never from a link a user typed, which removes a server-side request forgery risk.
 - If a file is not actually a lab report, the answer says so and nothing is saved.
 
 ### 2.10 Memory, history and data lifecycle
@@ -356,7 +356,7 @@ flowchart LR
 
 ### 2.12 MCP (Model Context Protocol): status and readiness
 
-CareSync **does not use MCP today**, neither as an MCP server nor as a client. Tools run in-process through the provider's native function calling, which keeps latency low and lets every tool reuse the app's own security context and access checks.
+Nadiva **does not use MCP today**, neither as an MCP server nor as a client. Tools run in-process through the provider's native function calling, which keeps latency low and lets every tool reuse the app's own security context and access checks.
 
 The tool layer was designed so it can be exposed over MCP without rewriting tools:
 
@@ -460,7 +460,7 @@ flowchart LR
 
 A detailed, explorable version of the diagram above, generated from the backend source. It shows each backend module, the security filter chain in order, data stores, external services, all 303 endpoints, and five request journeys traced step by step (login, lab-test booking with payment, the Razorpay webhook, AI chat and a cached doctor profile). Every item cites the file and line it comes from. [Open it full screen](/docs/architecture.html).
 
-<iframe class="docs-embed" src="/docs/architecture.html" title="CareSync backend architecture map" loading="lazy"></iframe>
+<iframe class="docs-embed" src="/docs/architecture.html" title="Nadiva backend architecture map" loading="lazy"></iframe>
 
 ### Main building blocks
 
@@ -627,7 +627,7 @@ flowchart LR
 sequenceDiagram
     actor D as Doctor
     actor P as Patient
-    participant API as CareSync API
+    participant API as Nadiva API
     participant LK as LiveKit
     D->>API: request video token for appointment
     API->>API: caller is this appointment's doctor or patient (exact account + role)
@@ -697,7 +697,7 @@ flowchart LR
     subgraph EDGE["Edge"]
         FE["Static SPA on Vercel<br/>CSP · HSTS · frame-deny"]
     end
-    subgraph CORE["Trusted: CareSync API"]
+    subgraph CORE["Trusted: Nadiva API"]
         F["Rate limit · IP block"]
         AU["JWT + live session"]
         AZ["Role rules · @PreAuthorize<br/>AccessGuard"]
@@ -729,7 +729,7 @@ flowchart LR
     PAY -. "TB4: signed webhooks" .-> F
 ```
 
-| Threat | Example | Defences in CareSync |
+| Threat | Example | Defences in Nadiva |
 |---|---|---|
 | **Spoofing** | Password guessing, stolen or replayed tokens | Per-IP rate limiting and IP blocking; OTP attempt limits per account; admin second factor by email; 15-minute access tokens bound to a server session; single-use refresh tokens; new-device alerts; Google sign-in only claims accounts safely |
 | **Tampering** | Changing a price, faking "payment succeeded", editing a signed record | Prices only from the server; Razorpay signature plus server-side fetch of the payment; AES-GCM encryption is tamper-evident; signed records cannot be overwritten; records bound to their appointment's patient and doctor |
@@ -739,7 +739,7 @@ flowchart LR
 | **Elevation of privilege** | A patient calling doctor or admin endpoints, a case-variant username | URL role rules, method security and object checks in three layers; identity resolved by user id; usernames unique regardless of case; lab catalogue changes need a verified doctor |
 | **Cross-site scripting** | Script injected through text or an AI answer | Strict Content-Security-Policy (own scripts plus named providers only); Angular escaping; AI text HTML-escaped before a small Markdown subset is rendered |
 | **Clickjacking and CSRF** | Framing the app, forged requests | `frame-ancestors 'none'` and `X-Frame-Options`; authentication uses a Bearer token in a header, not a cookie, so the browser cannot attach it to a forged request |
-| **Server-side request forgery** | Making the server fetch an internal URL | The vision AI reads only files already in CareSync storage, never a user-supplied link |
+| **Server-side request forgery** | Making the server fetch an internal URL | The vision AI reads only files already in Nadiva storage, never a user-supplied link |
 | **Prompt injection** | Instructions hidden in a document or a tool result | Tool output and documents framed as data, not instructions; tools run as the signed-in user with access checks; no tool can write data; every action needs human confirmation |
 | **Secrets and supply chain** | Leaked keys, vulnerable code | Secrets only in environment variables; gitleaks scans the full git history on every push; CodeQL security analysis on every push and weekly |
 
@@ -782,7 +782,7 @@ sequenceDiagram
 ```mermaid
 flowchart LR
     %% width: 880
-    G["Google ID token"] --> V{"Issued to CareSync?"}
+    G["Google ID token"] --> V{"Issued to Nadiva?"}
     V -- no --> X["Refused"]
     V -- yes --> E{"Account with<br/>this email?"}
     E -- no --> N["Create account<br/>email marked verified"]
@@ -816,7 +816,7 @@ Additional rules: unsigned draft records are visible only to their author; only 
 - Per-IP rate limiting (token bucket) and IP blocking; AI quotas; booking caps and slot-hold limits.
 
 ### Payments
-- No card or UPI data ever touches CareSync servers (Razorpay Checkout collects it); amounts are server-priced; signatures and payment state are verified with Razorpay.
+- No card or UPI data ever touches Nadiva servers (Razorpay Checkout collects it); amounts are server-priced; signatures and payment state are verified with Razorpay.
 
 ### Security review
 In 2026 I ran a structured security review of the platform covering authentication, object-level access (IDOR), injection, health-data exposure, secrets, encryption and headers, dependencies, retention and rate limiting. **All 18 confirmed findings (4 high, 5 medium, 9 low) were fixed**, most with regression tests. Examples of what was hardened:
@@ -833,13 +833,13 @@ In 2026 I ran a structured security review of the platform covering authenticati
 
 ## 6. Where patient data goes (privacy by design)
 
-CareSync relies on a few outside services. Each one receives only what its job needs, and health data is encrypted before it is stored anywhere.
+Nadiva relies on a few outside services. Each one receives only what its job needs, and health data is encrypted before it is stored anywhere.
 
 ```mermaid
 %%{init: {"flowchart": {"rankSpacing": 40, "nodeSpacing": 12}}}%%
 flowchart LR
     %% width: 680
-    B["Patient / doctor<br/>browser"] -- "HTTPS" --> API["CareSync API<br/>(Render)"]
+    B["Patient / doctor<br/>browser"] -- "HTTPS" --> API["Nadiva API<br/>(Render)"]
     B -- "card / UPI details<br/>typed in Razorpay's window" --> RZC["Razorpay Checkout"]
     B -- "live audio and video" --> LK["LiveKit<br/>video"]
     API -- "all records<br/>health fields encrypted" --> DB[("Neon PostgreSQL")]
@@ -861,11 +861,11 @@ flowchart LR
 | **Redis** | Cache, slot holds, quotas, AI chat memory | Encrypted cached values and chat memory; counters | Readable health data | Values encrypted; chat memory expires after 24 hours |
 | **Supabase Storage** | Medical files, certificates, profile pictures | The files users upload | Public links | Private bucket; files open through signed links that expire within minutes, or an authenticated download that re-checks access |
 | **Groq** | Text AI (chat, summaries, SOAP) | The messages a user types; minimum facts returned by tools (for example name, age, gender, vitals, finalised visit notes for the doctor's own patient); de-identified facts for health tips | Phone, email, address, date of birth; anything about other patients | Access checks before every tool call; per-user quotas; audit of every call |
-| **Gemini** | Reading PDFs and images | Only the file a user explicitly asked to explain or scan; for admins, certificates already in CareSync storage | Files the user did not choose; links typed by users | Results stored encrypted; certificates are never fetched from user-supplied URLs |
-| **Razorpay** | Payments and refunds | Amount, currency, an internal receipt id, a generic description such as "Appointment Booking Payment" | Reason for visit, diagnosis or any health data; card and UPI details never reach CareSync servers | Signature and server-side verification of every payment |
+| **Gemini** | Reading PDFs and images | Only the file a user explicitly asked to explain or scan; for admins, certificates already in Nadiva storage | Files the user did not choose; links typed by users | Results stored encrypted; certificates are never fetched from user-supplied URLs |
+| **Razorpay** | Payments and refunds | Amount, currency, an internal receipt id, a generic description such as "Appointment Booking Payment" | Reason for visit, diagnosis or any health data; card and UPI details never reach Nadiva servers | Signature and server-side verification of every payment |
 | **LiveKit** | Video consultations | Live audio and video during the visit; a room name made of the appointment number and a random id; participant id and display name | Recordings (none are made); medical records | Room tokens issued only to the assigned doctor and patient; WebRTC encryption in transit |
 | **Resend** | Email | Email address, name, one-time codes, new-device alerts | Appointment details or any health data | Only account-security emails are sent; appointment updates stay inside the app |
-| **Google** | "Sign in with Google" | The Google ID token, for verification, only when the user chooses Google | Health data | Token must be issued to CareSync (audience check) |
+| **Google** | "Sign in with Google" | The Google ID token, for verification, only when the user chooses Google | Health data | Token must be issued to Nadiva (audience check) |
 | **Vercel** | Hosts the web app | Static files only | Patient data | Strict security headers and Content-Security-Policy |
 
 The API itself runs on Render: requests are processed in memory, and logs never contain request bodies, query strings or free text.
@@ -919,7 +919,7 @@ The API itself runs on Render: requests are processed in memory, and logs never 
 
 ## 10. Hard problems I solved
 
-Real problems from building and running CareSync, each with what I did and how it turned out.
+Real problems from building and running Nadiva, each with what I did and how it turned out.
 
 ### AI
 

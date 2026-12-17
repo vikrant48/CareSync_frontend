@@ -15,7 +15,7 @@ import { LEGAL_LAST_UPDATED } from './legal-info';
     <div class="min-h-[calc(100dvh-3.5rem)] bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100">
       <article class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14" aria-labelledby="legal-title">
         <header class="border-b border-gray-200 pb-6 dark:border-gray-800">
-          <p class="text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">CareSync</p>
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">Nadiva</p>
           <h1 id="legal-title" class="mt-2 text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl">{{ heading() }}</h1>
           @if (dated()) {
             <p class="mt-3 text-sm text-gray-600 dark:text-gray-400">Last updated: {{ lastUpdated }}</p>

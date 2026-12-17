@@ -79,7 +79,7 @@ export class MyDataPdfService {
     ], 'No feedback given.');
 
     this.footers();
-    this.doc.save(`caresync-my-data-${new Date().toISOString().slice(0, 10)}.pdf`);
+    this.doc.save(`nadiva-my-data-${new Date().toISOString().slice(0, 10)}.pdf`);
   }
 
   // ---- Sections
@@ -91,7 +91,7 @@ export class MyDataPdfService {
     doc.setTextColor(255, 255, 255);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(20);
-    doc.text('CareSync', MARGIN, 18);
+    doc.text('Nadiva', MARGIN, 18);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9);
     doc.text('MY HEALTH DATA', MARGIN, 25);
@@ -319,7 +319,7 @@ export class MyDataPdfService {
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(7.5);
       doc.setTextColor(...GRAY);
-      doc.text('CareSync · Contains personal health information. Keep it private.', MARGIN, PAGE_H - 6.5);
+      doc.text('Nadiva · Contains personal health information. Keep it private.', MARGIN, PAGE_H - 6.5);
       doc.text(`Page ${i} of ${pages}`, PAGE_W - MARGIN, PAGE_H - 6.5, { align: 'right' });
     }
   }
