@@ -17,7 +17,7 @@ import { RevenueBarsComponent, RevenueBar } from '../../shared/ui/revenue-bars.c
   template: `
     <app-page-container>
       <app-page-header variant="hero" icon="fa-solid fa-indian-rupee-sign" title="Earnings"
-        subtitle="What your paid visits brought in, after refunds. For your information only: payouts are handled by CareSync."></app-page-header>
+        subtitle="What your paid visits brought in, after refunds. For your information only: payouts are handled by Nadiva."></app-page-header>
 
       <app-page-loader *ngIf="loading()" accent="doctor" label="Loading earnings..."></app-page-loader>
       <app-empty-state *ngIf="!loading() && error()" variant="error" title="Could not load earnings"

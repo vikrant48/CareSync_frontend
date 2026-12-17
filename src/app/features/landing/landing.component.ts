@@ -34,7 +34,7 @@ interface Service {
   body: string;
 }
 
-/** A "Why CareSync" tile. value null = still loading. */
+/** A "Why Nadiva" tile. value null = still loading. */
 interface StatTile {
   value: string | null;
   /** Full number, when `value` is shortened (e.g. "1.2L"); read by screen readers */
@@ -50,7 +50,7 @@ interface Faq {
 }
 
 /**
- * Public start page: what CareSync offers, live specialties, and a quick start that remembers what the visitor
+ * Public start page: what Nadiva offers, live specialties, and a quick start that remembers what the visitor
  * wanted (e.g. "cardiology consult") so sign-up or login lands them on that page instead of the dashboard.
  */
 @Component({
@@ -253,7 +253,7 @@ export class LandingComponent implements AfterViewInit {
     this.destroyRef.onDestroy(() => observer.disconnect());
   }
 
-  /** "Why CareSync" cards: live totals from the database, never invented figures */
+  /** "Why Nadiva" cards: live totals from the database, never invented figures */
   get whyStats(): StatTile[] {
     if (this.statsFailed) return this.productFacts;
     const s = this.stats;
@@ -261,12 +261,12 @@ export class LandingComponent implements AfterViewInit {
     return [
       {
         ...this.formatCount(s?.doctors),
-        label: 'Doctors on CareSync',
-        hint: practised ? `Across ${practised} ${practised === 1 ? 'specialty' : 'specialties'}` : 'Registered on CareSync',
+        label: 'Doctors on Nadiva',
+        hint: practised ? `Across ${practised} ${practised === 1 ? 'specialty' : 'specialties'}` : 'Registered on Nadiva',
         icon: 'fa-solid fa-user-doctor',
       },
       { ...this.formatCount(s?.verifiedDoctors), label: 'Verified doctors', hint: 'Profiles checked by our team', icon: 'fa-solid fa-user-check' },
-      { ...this.formatCount(s?.patients), label: 'Patients registered', hint: 'With an account on CareSync', icon: 'fa-solid fa-users' },
+      { ...this.formatCount(s?.patients), label: 'Patients registered', hint: 'With an account on Nadiva', icon: 'fa-solid fa-users' },
       { ...this.formatCount(s?.appointments), label: 'Appointments booked', hint: 'Booked since launch', icon: 'fa-solid fa-calendar-check' },
       { ...this.formatCount(s?.feedbacks), label: 'Reviews from patients', hint: 'Ratings and comments on doctors', icon: 'fa-solid fa-star' },
     ];
@@ -310,7 +310,7 @@ export class LandingComponent implements AfterViewInit {
   }
 
   doctorName(t: Testimonial): string {
-    return doctorDisplayName({ name: t.doctorName }) || 'CareSync doctor';
+    return doctorDisplayName({ name: t.doctorName }) || 'Nadiva doctor';
   }
 
 

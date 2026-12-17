@@ -21,7 +21,7 @@ export function doctorShareUrl(username: string): string {
 export async function shareDoctorProfile(doctor: ShareableDoctor, toast: ToastService): Promise<void> {
   const url = doctorShareUrl(doctor.username);
   const name = doctorDisplayName(doctor) || 'a doctor';
-  const text = doctor.specialization ? `${name} (${doctor.specialization}) on CareSync` : `${name} on CareSync`;
+  const text = doctor.specialization ? `${name} (${doctor.specialization}) on Nadiva` : `${name} on Nadiva`;
 
   const nav = navigator as Navigator & { share?: (data: ShareData) => Promise<void> };
   const touchDevice = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;

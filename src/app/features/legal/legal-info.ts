@@ -6,4 +6,4 @@
 export const CONTACT_EMAIL = 'vikrantchauhan9794@gmail.com';
 
 /** Date shown on the Privacy Policy and Terms of Use. Change it whenever either page's wording changes. */
-export const LEGAL_LAST_UPDATED = '14 December 2026';
+export const LEGAL_LAST_UPDATED = '17 December 2026';

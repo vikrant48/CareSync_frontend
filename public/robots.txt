@@ -1,4 +1,4 @@
-# CareSync: public pages may be indexed; signed-in areas hold personal data and are never useful in search
+# Nadiva: public pages may be indexed; signed-in areas hold personal data and are never useful in search
 User-agent: *
 Allow: /
 Disallow: /patient/
@@ -9,7 +9,7 @@ Disallow: /lab-tests
 Disallow: /auth/
 Disallow: /reset-password
 
-Sitemap: https://caresync-vikrant.vercel.app/sitemap.xml
+Sitemap: https://nadiva.vercel.app/sitemap.xml
 
 # Summary for AI assistants and LLM crawlers (llmstxt.org)
-# LLMs: https://caresync-vikrant.vercel.app/llms.txt
+# LLMs: https://nadiva.vercel.app/llms.txt

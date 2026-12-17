@@ -1,5 +1,18 @@
 {
     "outputDirectory": "dist/caresync-frontend/browser",
+    "redirects": [
+        {
+            "source": "/(.*)",
+            "has": [
+                {
+                    "type": "host",
+                    "value": "caresync-vikrant.vercel.app"
+                }
+            ],
+            "destination": "https://nadiva.vercel.app/$1",
+            "permanent": true
+        }
+    ],
     "rewrites": [
         {
             "source": "/(.*)",

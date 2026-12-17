@@ -5,11 +5,11 @@ import { ActivatedRouteSnapshot, NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 
 /** The public address of the site. Change it here (and in index.html, robots.txt, sitemap.xml, llms.txt) if the site gets its own domain. */
-export const SITE_URL = 'https://caresync-vikrant.vercel.app';
+export const SITE_URL = 'https://nadiva.vercel.app';
 
 /** Used on any page whose route sets no `data.description`; the same text as index.html */
 export const DEFAULT_DESCRIPTION =
-  'CareSync is a telehealth web app: find verified doctors, book and pay online, consult by video, and keep ' +
+  'Nadiva is a telehealth web app: find verified doctors, book and pay online, consult by video, and keep ' +
   'prescriptions and lab reports in one place, with AI that explains your lab report in plain words.';
 
 /**

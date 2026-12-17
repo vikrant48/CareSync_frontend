@@ -232,7 +232,7 @@ export class AppointmentCardComponent {
             diagnosis: medHistory?.diagnosis || soap?.diagnosis || 'Not provided',
             medicines: medicinesList.length > 0 ? medicinesList : undefined,
             prescriptionNotes: medHistory?.notes || soap?.notes || (medHistory?.treatment || soap?.treatment ? `Treatment Plan: ${medHistory?.treatment || soap?.treatment}` : undefined),
-            verificationUrl: `https://caresync.app/verify/prescription/${aptId}`,
+            verificationUrl: `https://nadiva.vercel.app/verify/prescription/${aptId}`,
             soapReport: soapReport
         });
     }

@@ -304,7 +304,7 @@ export interface AppointmentCounts {
                     </div>
                   </div>
 
-                  <!-- Action 3: Download my data (copy of everything CareSync holds about the patient): readable PDF, raw JSON copy below -->
+                  <!-- Action 3: Download my data (copy of everything Nadiva holds about the patient): readable PDF, raw JSON copy below -->
                   <div class="bg-[var(--bg)] border border-[var(--border)] rounded-xl p-3.5 flex flex-col justify-between space-y-2">
                   <button type="button" (click)="downloadMyData()" [disabled]="downloadingData"
                     class="text-left transition group flex flex-col justify-between space-y-3 cursor-pointer disabled:opacity-60">
@@ -354,7 +354,7 @@ export interface AppointmentCounts {
       </section>
     </div>
 
-    <!-- Loading: the same CareSync logo loader as the rest of the app -->
+    <!-- Loading: the same Nadiva logo loader as the rest of the app -->
     <ng-template #loading>
       <app-page-loader label="Loading profile..."></app-page-loader>
     </ng-template>
@@ -418,7 +418,7 @@ export class PatientProfilePageComponent {
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
-        link.download = `caresync-my-data-${new Date().toISOString().slice(0, 10)}.json`;
+        link.download = `nadiva-my-data-${new Date().toISOString().slice(0, 10)}.json`;
         link.click();
         setTimeout(() => URL.revokeObjectURL(url), 10_000);
         this.downloadingData = false;
@@ -440,7 +440,7 @@ export class PatientProfilePageComponent {
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
-        link.download = `caresync-health-record-fhir-${new Date().toISOString().slice(0, 10)}.json`;
+        link.download = `nadiva-health-record-fhir-${new Date().toISOString().slice(0, 10)}.json`;
         link.click();
         setTimeout(() => URL.revokeObjectURL(url), 10_000);
         this.downloadingFhir = false;

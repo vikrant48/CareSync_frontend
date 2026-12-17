@@ -3,7 +3,7 @@ import { AuthService } from '../core/services/auth.service';
 import { ToastService } from '../core/services/toast.service';
 
 /**
- * Shared demo accounts, so visitors can try CareSync without signing up.
+ * Shared demo accounts, so visitors can try Nadiva without signing up.
  * These are ordinary accounts: anyone who clicks a button signs in as the same patient or doctor,
  * so keep no real data in them.
  */
