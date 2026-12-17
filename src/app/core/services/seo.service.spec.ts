@@ -32,12 +32,14 @@ describe('SeoService', () => {
   const robots = () => head.querySelector('meta[name="robots"]')?.getAttribute('content') ?? null;
   const canonical = () => head.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? null;
   const description = () => head.querySelector('meta[name="description"]')?.getAttribute('content') ?? null;
+  const social = (attr: string, key: string) =>
+    head.querySelector(`meta[${attr}="${key}"]`)?.getAttribute('content') ?? null;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
         provideRouter([
-          { path: 'home', component: BlankPageComponent, data: { description: 'The home page' } },
+          { path: 'home', title: 'Home · Nadiva', component: BlankPageComponent, data: { description: 'The home page' } },
           { path: 'login', component: BlankPageComponent },
           { path: '**', component: BlankPageComponent, data: { noindex: true } },
         ]),
@@ -49,7 +51,9 @@ describe('SeoService', () => {
   });
 
   afterEach(() => {
-    head.querySelectorAll('meta[name="robots"], meta[name="description"], link[rel="canonical"]').forEach((el) => el.remove());
+    head
+      .querySelectorAll('meta[name="robots"], meta[name="description"], link[rel="canonical"], meta[property^="og:"], meta[name^="twitter:"]')
+      .forEach((el) => el.remove());
   });
 
   it('gives a real page its description and a canonical link, and no noindex', async () => {
@@ -58,6 +62,16 @@ describe('SeoService', () => {
     expect(description()).toBe('The home page');
     expect(canonical()).toBe(SITE_URL + '/home');
     expect(robots()).toBeNull();
+  });
+
+  it("gives link previews the page's own title, text and address", async () => {
+    await router.navigateByUrl('/home?ref=producthunt');
+
+    expect(social('property', 'og:title')).toBe('Home · Nadiva');
+    expect(social('name', 'twitter:title')).toBe('Home · Nadiva');
+    expect(social('property', 'og:description')).toBe('The home page');
+    expect(social('name', 'twitter:description')).toBe('The home page');
+    expect(social('property', 'og:url')).toBe(SITE_URL + '/home');
   });
 
   it('falls back to the site description on a page without its own', async () => {

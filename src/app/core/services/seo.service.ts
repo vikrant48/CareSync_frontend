@@ -1,7 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { Injectable, inject } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
-import { ActivatedRouteSnapshot, NavigationEnd, Router } from '@angular/router';
+import { ActivatedRouteSnapshot, NavigationEnd, Router, TitleStrategy } from '@angular/router';
 import { filter } from 'rxjs';
 
 /** The public address of the site. Change it here (and in index.html, robots.txt, sitemap.xml, llms.txt) if the site gets its own domain. */
@@ -23,6 +23,7 @@ export class SeoService {
   private router = inject(Router);
   private meta = inject(Meta);
   private document = inject(DOCUMENT);
+  private titleStrategy = inject(TitleStrategy);
 
   init(): void {
     this.router.events
@@ -31,7 +32,20 @@ export class SeoService {
   }
 
   private update(url: string): void {
-    this.meta.updateTag({ name: 'description', content: this.routeData('description') ?? DEFAULT_DESCRIPTION });
+    const description = this.routeData('description') ?? DEFAULT_DESCRIPTION;
+    this.meta.updateTag({ name: 'description', content: description });
+
+    // Link previews (WhatsApp, LinkedIn, X) read these straight from the pre-rendered HTML, so each page gets its
+    // own title, text and address instead of the home page's ones from index.html
+    const title = this.titleStrategy.buildTitle(this.router.routerState.snapshot);
+    if (title) {
+      this.meta.updateTag({ property: 'og:title', content: title });
+      this.meta.updateTag({ name: 'twitter:title', content: title });
+    }
+    this.meta.updateTag({ property: 'og:description', content: description });
+    this.meta.updateTag({ name: 'twitter:description', content: description });
+    this.meta.updateTag({ property: 'og:url', content: SITE_URL + canonicalPath(url) });
+
     if (this.routeData('noindex')) {
       // A wrong address still loads the app with status 200 (every path is sent to it), so Google would index the
       // "not found" page as a real page ("soft 404"). noindex tells it not to; a canonical would say the opposite.

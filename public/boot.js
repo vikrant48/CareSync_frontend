@@ -41,6 +41,28 @@
   } catch (e) { }
 })();
 
+// Visitor counts (Vercel Web Analytics): cookie-free page views, on the live site only. Only the public pages are
+// counted, and without the query string, so no portal address (record ids) or link token (password reset) ever
+// leaves the browser. The script is served from this site (/_vercel/...), which the CSP's 'self' already allows.
+(function () {
+  try {
+    if (location.hostname !== 'nadiva.vercel.app') return;
+    var PUBLIC = ['', '/home', '/docs', '/privacy', '/terms', '/contact', '/login', '/register'];
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    window.va('beforeSend', function (event) {
+      var url = new URL(event.url);
+      var path = url.pathname.replace(/\/+$/, '');
+      if (PUBLIC.indexOf(path) === -1) return null;
+      event.url = url.origin + (path || '/');
+      return event;
+    });
+    var script = document.createElement('script');
+    script.defer = true;
+    script.src = '/_vercel/insights/script.js';
+    document.head.appendChild(script);
+  } catch (e) { }
+})();
+
 // SockJS (live chat) expects Node's "global"
 if (typeof global === 'undefined') {
   window.global = window;

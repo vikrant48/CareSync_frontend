@@ -231,6 +231,10 @@ export class LandingComponent implements AfterViewInit {
   readonly stars = [1, 2, 3, 4, 5];
 
   constructor() {
+    // Live data is loaded in the browser only: the pre-rendered page must not wait on the API at build time or
+    // carry build-day numbers (the sections that need it show their fallbacks until it arrives)
+    if (!this.isBrowser) return;
+
     inject(SpecializationService)
       .getAllSpecializations()
       .pipe(takeUntilDestroyed())

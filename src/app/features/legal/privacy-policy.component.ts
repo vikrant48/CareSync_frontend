@@ -92,8 +92,10 @@ import { LegalPageComponent } from './legal-page.component';
         <h3>In your browser</h3>
         <p>
           The app keeps your sign-in, your settings (such as light or dark theme), unfinished pre-visit form drafts and
-          the home-page assistant conversation in your browser's storage. Nadiva does not use advertising or
-          analytics trackers. On a shared device, log out when you finish.
+          the home-page assistant conversation in your browser's storage. Nadiva does not use advertising trackers or
+          cookies. To count visits to its public pages (home, docs, legal pages, login and sign-up), it uses Vercel Web
+          Analytics, which sets no cookies and records only the page address, not who you are. Pages inside your
+          account are never counted. On a shared device, log out when you finish.
         </p>
       </section>
 
@@ -140,7 +142,7 @@ import { LegalPageComponent } from './legal-page.component';
           <li><strong>LiveKit (video):</strong> live audio and video during the visit, a room name made of the appointment number and a random id, and each participant's id and display name. Visits are not recorded.</li>
           <li><strong>Resend (email):</strong> your email address, name, one-time codes and new-device alerts. We send only account-security emails; appointment updates stay inside the app.</li>
           <li><strong>Google sign-in:</strong> only if you choose it, to check the sign-in token Google gives us. Google receives no health data from Nadiva.</li>
-          <li><strong>Render and Vercel (hosting):</strong> Render runs the Nadiva server, which processes requests in memory; its logs never contain what you typed or uploaded. Vercel serves the web app's files and receives no patient data.</li>
+          <li><strong>Render and Vercel (hosting):</strong> Render runs the Nadiva server, which processes requests in memory; its logs never contain what you typed or uploaded. Vercel serves the web app's files and counts visits to the public pages (see "In your browser"); it receives no patient data.</li>
         </ul>
         <p>
           For the technical detail, see

@@ -1,8 +1,9 @@
-import { Component, ElementRef, OnInit, ViewChild, inject, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ElementRef, OnInit, PLATFORM_ID, PendingTasks, TransferState, ViewChild, inject, signal } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { PageLoaderComponent } from '../../shared/ui/page-loader.component';
+import { DOCS_HTML_KEY, DOCS_MARKDOWN_READER } from './docs-source';
 
 interface TocEntry {
   id: string;
@@ -16,6 +17,8 @@ interface TocEntry {
   standalone: true,
   imports: [CommonModule, PageLoaderComponent],
   styleUrl: './docs.component.css',
+  // The browser rebuilds this page instead of hydrating it: enhance() rewrites the article's DOM (ids, table wraps)
+  host: { ngSkipHydration: 'true' },
   template: `
     <div class="docs-shell">
       <aside class="docs-toc" aria-label="On this page">
@@ -52,19 +55,44 @@ export class DocsComponent implements OnInit {
   loading = signal(true);
   error = signal(false);
 
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly transferState = inject(TransferState);
+  private readonly pendingTasks = inject(PendingTasks);
+  private readonly readMarkdownFromDisk = inject(DOCS_MARKDOWN_READER, { optional: true });
+
   async ngOnInit() {
+    // Opened from the pre-rendered page: the HTML came with it, so show it at once
+    const handedOver = this.transferState.get(DOCS_HTML_KEY, null);
+    if (this.isBrowser && handedOver) {
+      this.transferState.remove(DOCS_HTML_KEY);
+      this.show(handedOver);
+      return;
+    }
+
+    // While pre-rendering, keep the page from being written out before the article is in it
+    const done = this.pendingTasks.add();
     try {
-      const markdown = await new Promise<string>((resolve, reject) =>
-        this.http.get('/docs/caresync.md', { responseType: 'text' }).subscribe({ next: resolve, error: reject }));
+      const markdown = this.readMarkdownFromDisk
+        ? this.readMarkdownFromDisk()
+        : await new Promise<string>((resolve, reject) =>
+            this.http.get('/docs/caresync.md', { responseType: 'text' }).subscribe({ next: resolve, error: reject }));
       const { marked } = await import('marked');
       const rendered = await marked.parse(markdown, { gfm: true });
-      this.html.set(this.sanitizer.bypassSecurityTrustHtml(rendered));
-      this.loading.set(false);
-      setTimeout(() => this.enhance(), 0);
+      if (!this.isBrowser) this.transferState.set(DOCS_HTML_KEY, rendered);
+      this.show(rendered);
     } catch {
       this.loading.set(false);
       this.error.set(true);
+    } finally {
+      done();
     }
+  }
+
+  private show(rendered: string) {
+    this.html.set(this.sanitizer.bypassSecurityTrustHtml(rendered));
+    this.loading.set(false);
+    // Table of contents, heading anchors and diagrams need the real browser DOM
+    if (this.isBrowser) setTimeout(() => this.enhance(), 0);
   }
 
   jump(event: Event, id: string) {

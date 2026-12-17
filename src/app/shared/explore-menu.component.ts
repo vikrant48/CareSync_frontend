@@ -39,12 +39,12 @@ export const HEADER_SCROLL_OFFSET = 72;
     <div id="explore-panel"
       class="fixed left-2 right-2 top-[3.75rem] md:absolute md:left-auto md:right-0 md:top-[calc(100%+0.5rem)] md:w-[46rem] max-h-[calc(100dvh-4.5rem)] overflow-y-auto rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-2xl p-2 sm:p-3 grid md:grid-cols-[15rem_minmax(0,1fr)] gap-2 sm:gap-3 text-left">
       <!-- Intro panel -->
-      <div class="rounded-xl p-5 sm:p-6 text-white bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-600 dark:from-emerald-950 dark:via-emerald-900 dark:to-teal-900 flex flex-col">
-        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-200">Explore Nadiva</p>
+      <div class="rounded-xl p-5 sm:p-6 text-emerald-950 dark:text-white bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-950 dark:via-emerald-900 dark:to-teal-900 border border-emerald-100 dark:border-transparent flex flex-col">
+        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-200">Explore Nadiva</p>
         <p class="mt-2 text-lg font-bold leading-snug">See how it works before you sign up.</p>
-        <p class="mt-2 text-sm leading-relaxed text-emerald-50/85">Each link opens a part of Nadiva that is live today.</p>
+        <p class="mt-2 text-sm leading-relaxed text-gray-600 dark:text-emerald-50/85">Each link opens a part of Nadiva that is live today.</p>
         <a routerLink="/register" (click)="close()"
-          class="mt-5 md:mt-auto inline-flex items-center gap-2 text-sm font-semibold text-white hover:underline">
+          class="mt-5 md:mt-auto inline-flex items-center gap-2 text-sm font-semibold text-emerald-700 dark:text-white hover:underline">
           Create a free account <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
         </a>
       </div>
