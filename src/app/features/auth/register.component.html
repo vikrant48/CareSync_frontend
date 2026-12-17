@@ -2,7 +2,7 @@
     class="min-h-[calc(100dvh-3.5rem)] w-full bg-white dark:bg-gray-950 transition duration-500">
 
     <!-- Sign-up form (the product overview lives on /home) -->
-    <div class="relative flex flex-col justify-start py-6 sm:py-10 px-4 sm:px-6 lg:px-10 bg-white dark:bg-gray-950">
+    <div class="relative flex flex-col justify-start py-5 sm:py-7 px-4 sm:px-6 lg:px-10 bg-white dark:bg-gray-950">
         <div class="w-full max-w-2xl mx-auto">
 
             <div class="text-center mb-3">
@@ -161,9 +161,9 @@
 
                 <!-- Step 3: Verification -->
                 <section *ngIf="currentStep === 3" [formGroup]="verificationForm"
-                    class="space-y-4 text-center py-2">
+                    class="space-y-3 text-center">
                     <div
-                        class="w-14 h-14 bg-emerald-100 dark:bg-emerald-900/30 rounded-xl mx-auto flex items-center justify-center ring-4 ring-emerald-500/5">
+                        class="w-12 h-12 bg-emerald-100 dark:bg-emerald-900/30 rounded-xl mx-auto flex items-center justify-center ring-4 ring-emerald-500/5">
                         <i class="fa-solid fa-paper-plane text-xl text-emerald-500" aria-hidden="true"></i>
                     </div>
                     <div>
@@ -275,6 +275,8 @@
                     </button>
                 </div>
 
+                <!-- Google sign-up: only on Details and Role; after that the visitor has chosen email sign-up -->
+                <ng-container *ngIf="currentStep <= 2">
                 <div class="relative my-3">
                     <div class="absolute inset-0 flex items-center">
                         <div class="w-full border-t border-gray-200 dark:border-gray-700"></div>
@@ -312,6 +314,7 @@
                         <span>Sign up with Google ({{ googleRole | titlecase }})</span>
                     </button>
                 </div>
+                </ng-container>
 
                 <div class="mt-3 pt-2 text-center border-t border-gray-100 dark:border-gray-700/50">
                     <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
