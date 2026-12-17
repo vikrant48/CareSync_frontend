@@ -25,17 +25,21 @@ export function isDemoUsername(username: string | null | undefined): boolean {
   selector: 'app-demo-login',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[class.contents]': 'inline()' },
   template: `
-    <div [class]="compact() ? 'space-y-2' : ''">
-      <p class="text-xs font-semibold text-gray-600 dark:text-gray-300"
-        [class.text-center]="compact()">
-        Try a shared demo account
-      </p>
-      <div class="mt-2 flex flex-wrap gap-2" [class.justify-center]="compact()">
+    <div [class]="inline() ? 'contents' : compact() ? 'space-y-2' : ''">
+      @if (!inline()) {
+        <p class="text-xs font-semibold text-gray-600 dark:text-gray-300"
+          [class.text-center]="compact()">
+          Try a shared demo account
+        </p>
+      }
+      <div [class]="inline() ? 'contents' : 'mt-2 flex flex-wrap gap-2'" [class.justify-center]="compact() && !inline()">
         @for (role of roles; track role) {
           <button type="button" (click)="signIn(role)" [disabled]="busy() !== null"
             [attr.aria-busy]="busy() === role"
-            class="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl border border-emerald-600/40 dark:border-emerald-400/30 bg-emerald-50 dark:bg-emerald-400/10 text-sm font-semibold text-emerald-800 dark:text-emerald-200 hover:bg-emerald-100 dark:hover:bg-emerald-400/20 transition-colors motion-reduce:transition-none disabled:opacity-60 disabled:cursor-not-allowed">
+            [class]="inline() ? 'h-12 px-5' : 'h-10 px-4'"
+            class="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-600/40 dark:border-emerald-400/30 bg-emerald-50 dark:bg-emerald-400/10 text-sm font-semibold text-emerald-800 dark:text-emerald-200 hover:bg-emerald-100 dark:hover:bg-emerald-400/20 transition-colors motion-reduce:transition-none disabled:opacity-60 disabled:cursor-not-allowed">
             @if (busy() === role) {
               <i class="fa-solid fa-spinner fa-spin text-xs" aria-hidden="true"></i>
               Signing in…
@@ -55,6 +59,8 @@ export class DemoLoginComponent {
 
   /** Centred, smaller layout for the login card */
   compact = input(false);
+  /** No label; the buttons join the parent's row (next to a sign-up button) at its 48px height */
+  inline = input(false);
 
   readonly roles: DemoRole[] = ['PATIENT', 'DOCTOR'];
   readonly accounts = DEMO_ACCOUNTS;

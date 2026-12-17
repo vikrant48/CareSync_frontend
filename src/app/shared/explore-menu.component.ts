@@ -16,8 +16,8 @@ interface ExploreLink {
 export const HEADER_SCROLL_OFFSET = 72;
 
 /**
- * "Explore" menu in the public header: a panel of links to what already exists, the home page sections
- * (visit journey, doctor workspace, trust) and the public pages. Closes on Escape, outside click and navigation.
+ * "Explore" menu in the public header: a panel of links to the audience pages, help centre, blog, docs and the
+ * home page sections (visit journey, trust, FAQ). Closes on Escape, outside click and navigation.
  */
 @Component({
   selector: 'app-explore-menu',
@@ -91,16 +91,18 @@ export class ExploreMenuComponent {
     {
       label: 'For patients',
       links: [
+        { icon: 'fa-solid fa-user', title: 'Nadiva for patients', body: 'Find a doctor, video visits, records and lab tests.', path: '/for-patients' },
         { icon: 'fa-solid fa-route', title: 'How a visit works', body: 'From finding a doctor to follow-up, in 7 steps.', path: '/home', fragment: 'journey-title' },
-        { icon: 'fa-solid fa-hand-holding-medical', title: 'What you can do', body: 'Video visits, records, lab tests and vitals.', path: '/home', fragment: 'services-title' },
-        { icon: 'fa-solid fa-circle-question', title: 'Questions people ask', body: 'Fees, refunds, privacy and more.', path: '/home', fragment: 'faq-title' },
+        { icon: 'fa-solid fa-life-ring', title: 'Help centre', body: 'Step-by-step guides: booking, refunds, video calls.', path: '/help' },
+        { icon: 'fa-solid fa-newspaper', title: 'Blog', body: 'Lab reports, online visits and emergencies, explained.', path: '/blog' },
       ],
     },
     {
       label: 'Doctors and trust',
       links: [
-        { icon: 'fa-solid fa-user-doctor', title: 'Doctor workspace', body: 'Pre-visit brief, voice notes and e-signing.', path: '/home', fragment: 'workspace-title' },
+        { icon: 'fa-solid fa-user-doctor', title: 'Nadiva for doctors', body: 'Pre-visit brief, AI scribe, co-pilot and e-signing.', path: '/for-doctors' },
         { icon: 'fa-solid fa-shield-halved', title: 'Why trust Nadiva', body: 'Verified doctors, access checks, encryption.', path: '/home', fragment: 'trust-title' },
+        { icon: 'fa-solid fa-circle-question', title: 'Questions people ask', body: 'Fees, refunds, privacy and more.', path: '/home', fragment: 'faq-title' },
         { icon: 'fa-solid fa-book-open', title: 'How it is built', body: 'Architecture, AI and security in detail.', path: '/docs' },
       ],
     },

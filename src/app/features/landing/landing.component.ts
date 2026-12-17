@@ -16,6 +16,7 @@ import { SelectDropdownComponent } from '../../shared/select-dropdown.component'
 import { FeatureCarouselComponent } from './feature-carousel.component';
 import { PublicAssistantComponent } from './public-assistant.component';
 import { DemoLoginComponent } from '../../shared/demo-login.component';
+import { SiteFooterComponent } from '../../shared/site-footer.component';
 import { doctorDisplayName } from '../../shared/utils/doctor-name.util';
 
 type Need = 'consult' | 'lab' | 'records';
@@ -64,6 +65,7 @@ interface Faq {
     FeatureCarouselComponent,
     PublicAssistantComponent,
     DemoLoginComponent,
+    SiteFooterComponent,
   ],
   templateUrl: './landing.component.html',
 })
@@ -76,7 +78,6 @@ export class LandingComponent implements AfterViewInit {
   @ViewChild('hero') private hero?: ElementRef<HTMLElement>;
   @ViewChild('quickStart') private quickStart?: ElementRef<HTMLElement>;
 
-  readonly year = new Date().getFullYear();
 
   specializations: string[] = [];
   /** Quick-start dropdown options: the master list plus any specialty a verified doctor practises (same as the chips) */

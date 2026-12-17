@@ -20,6 +20,41 @@ Key facts:
 - [Home](https://nadiva.vercel.app/home): what Nadiva does, specialties, patient reviews, FAQ, and the "Ask Nadiva" assistant for questions about the product
 - [Create an account](https://nadiva.vercel.app/register): free sign-up for patients and doctors
 - [Log in](https://nadiva.vercel.app/login): sign in with email and password or with Google
+- [For patients](https://nadiva.vercel.app/for-patients): what patients can do, how a visit works, fees, refunds and privacy
+- [For doctors](https://nadiva.vercel.app/for-doctors): verification, the AI scribe and co-pilot, e-signed records, schedule and earnings
+
+## Help centre
+
+Step-by-step guides for using Nadiva, at [/help](https://nadiva.vercel.app/help):
+
+- [Create a free account](https://nadiva.vercel.app/help/create-an-account)
+- [Sign in and reset your password](https://nadiva.vercel.app/help/sign-in-and-reset-password)
+- [Try Nadiva with the demo accounts](https://nadiva.vercel.app/help/try-the-demo-accounts)
+- [Find and book a doctor](https://nadiva.vercel.app/help/find-and-book-a-doctor)
+- [Book with the AI assistant](https://nadiva.vercel.app/help/book-with-the-ai-assistant)
+- [Payments, cancellations and refunds](https://nadiva.vercel.app/help/payments-cancellations-and-refunds)
+- [Before and during your video visit](https://nadiva.vercel.app/help/your-video-visit)
+- [Prescriptions and visit records](https://nadiva.vercel.app/help/prescriptions-and-visit-records)
+- [Book lab tests and understand your report](https://nadiva.vercel.app/help/lab-tests-and-reports)
+- [Track your vitals](https://nadiva.vercel.app/help/track-your-vitals)
+- [Join as a doctor and get verified](https://nadiva.vercel.app/help/join-as-a-doctor)
+- [Your availability, schedule and leave](https://nadiva.vercel.app/help/availability-and-leave)
+- [Run a consultation from booking to e-signature](https://nadiva.vercel.app/help/run-a-consultation)
+- [Use the clinical co-pilot](https://nadiva.vercel.app/help/clinical-co-pilot)
+- [Earnings and refunds](https://nadiva.vercel.app/help/earnings-and-refunds-for-doctors)
+- [Keep your account secure](https://nadiva.vercel.app/help/keep-your-account-secure)
+- [Download or delete your data](https://nadiva.vercel.app/help/download-or-delete-your-data)
+- [Emergencies: what to do and what Nadiva does](https://nadiva.vercel.app/help/emergencies)
+
+## Blog
+
+Articles at [/blog](https://nadiva.vercel.app/blog). Health posts are general information, not medical advice.
+
+- [When to go to the emergency room instead of booking online](https://nadiva.vercel.app/blog/when-to-go-to-the-emergency-room)
+- [How to read your lab report: reference ranges, flags and units](https://nadiva.vercel.app/blog/how-to-read-your-lab-report)
+- [How to get the most from an online doctor visit](https://nadiva.vercel.app/blog/get-the-most-from-an-online-doctor-visit)
+- [How Nadiva protects your health data, in plain words](https://nadiva.vercel.app/blog/how-nadiva-protects-your-health-data)
+- [Why Nadiva's AI never books, pays or signs without you](https://nadiva.vercel.app/blog/why-our-ai-never-books-without-you)
 
 ## Documentation
 

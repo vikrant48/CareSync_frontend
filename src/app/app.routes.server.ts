@@ -11,5 +11,19 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'privacy', renderMode: RenderMode.Prerender },
   { path: 'terms', renderMode: RenderMode.Prerender },
   { path: 'contact', renderMode: RenderMode.Prerender },
+  { path: 'for-patients', renderMode: RenderMode.Prerender },
+  { path: 'for-doctors', renderMode: RenderMode.Prerender },
+  { path: 'help', renderMode: RenderMode.Prerender },
+  {
+    path: 'help/:slug',
+    renderMode: RenderMode.Prerender,
+    getPrerenderParams: async () => (await import('./features/content/help-guides')).HELP_GUIDES.map((g) => ({ slug: g.slug })),
+  },
+  { path: 'blog', renderMode: RenderMode.Prerender },
+  {
+    path: 'blog/:slug',
+    renderMode: RenderMode.Prerender,
+    getPrerenderParams: async () => (await import('./features/content/blog-posts')).BLOG_POSTS.map((p) => ({ slug: p.slug })),
+  },
   { path: '**', renderMode: RenderMode.Client },
 ];

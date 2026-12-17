@@ -59,6 +59,7 @@ export class LegalPageComponent {
     { path: '/privacy', label: 'Privacy Policy' },
     { path: '/terms', label: 'Terms of Use' },
     { path: '/contact', label: 'Contact' },
+    { path: '/help', label: 'Help centre' },
     { path: '/docs', label: 'Technical overview' },
     { path: '/home', label: 'Home' },
   ];

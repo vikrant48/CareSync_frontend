@@ -19,7 +19,7 @@ import { SUPPORT_EMAIL } from './utils/app-contact';
           <div class="w-11 h-11 bg-brand-soft border border-brand rounded-xl flex items-center justify-center text-brand text-lg">
             <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
           </div>
-          <span class="heading text-xl font-bold tracking-tight uppercase">Care<span class="text-brand">Sync</span></span>
+          <span class="heading text-xl font-bold tracking-tight">Nadiva</span>
         </div>
 
         <div class="relative py-2 sm:py-4">

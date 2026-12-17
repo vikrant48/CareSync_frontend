@@ -3,6 +3,7 @@ import { authGuard } from './core/guards/auth.guard';
 import { roleGuard } from './core/guards/role.guard';
 import { guestGuard } from './core/guards/guest.guard';
 import { unsavedChangesGuard } from './core/guards/unsaved-changes.guard';
+import { CONTENT_ROUTES } from './features/content/content-routes';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -115,6 +116,7 @@ export const routes: Routes = [
     ]
   },
 
+  ...CONTENT_ROUTES,
   { path: 'docs', title: 'Nadiva · Technical overview', data: { description: 'How Nadiva is built: Spring Boot and Angular, the AI booking agent and lab report explainer, system design, security and privacy.' }, loadComponent: () => import('./features/docs/docs.component').then((m) => m.DocsComponent) },
   { path: 'privacy', title: 'Privacy Policy · Nadiva', data: { description: 'How Nadiva collects, uses, shares and protects personal and health data, how long it is kept, and how to get a copy or ask for deletion.' }, loadComponent: () => import('./features/legal/privacy-policy.component').then((m) => m.PrivacyPolicyComponent) },
   { path: 'terms', title: 'Terms of Use · Nadiva', data: { description: 'The rules for using Nadiva: not an emergency service, AI never diagnoses or prescribes, doctor verification, bookings, fees and refunds, and acceptable use.' }, loadComponent: () => import('./features/legal/terms-of-use.component').then((m) => m.TermsOfUseComponent) },

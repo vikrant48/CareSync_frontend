@@ -928,7 +928,7 @@ The API itself runs on Render: requests are processed in memory, and logs never 
 - **Real-time:** STOMP client for chat and notifications; SSE for streaming AI replies; LiveKit client for video.
 - **Payments:** the Razorpay Checkout script is loaded only when needed and allowed by name in the CSP.
 - **Accessibility and theming:** light (default), dark and system themes with design tokens; keyboard-friendly dialogs; screen-reader tables behind charts.
-- **Pre-rendering:** the public pages (home, docs, privacy, terms, contact) are rendered to HTML at build time with Angular SSR, so search engines, AI crawlers and link previews get the full text without running JavaScript. Every other route is rendered in the browser as before.
+- **Pre-rendering:** the public pages (home, the patient and doctor pages, every help guide and blog post, docs, privacy, terms, contact) are rendered to HTML at build time with Angular SSR, so search engines, AI crawlers and link previews get the full text without running JavaScript. Every other route is rendered in the browser as before.
 - **Search and link previews:** each page sets its own title, description, canonical link, and Open Graph and Twitter tags; the site also has JSON-LD, a sitemap, `robots.txt` and `llms.txt`.
 - **Analytics:** cookie-free Vercel Web Analytics, loaded only on the production domain. A filter in the browser drops any page that is not on the public allowlist and strips query strings before an event is sent, so nothing from inside an account is counted.
 
