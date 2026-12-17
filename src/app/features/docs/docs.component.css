@@ -296,7 +296,8 @@
   height: auto;
 }
 
-.docs-article ::ng-deep .docs-video {
+/* Screenshots and screen recordings from the live app, framed with a caption */
+.docs-article ::ng-deep .docs-shot {
   margin: 8px 0 24px;
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -304,15 +305,15 @@
   overflow: hidden;
 }
 
-.docs-article ::ng-deep .docs-video video {
+.docs-article ::ng-deep .docs-shot img,
+.docs-article ::ng-deep .docs-shot video {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
   background: var(--bg);
 }
 
-.docs-article ::ng-deep .docs-video figcaption {
+.docs-article ::ng-deep .docs-shot figcaption {
   padding: 8px 12px;
   font-size: 13px;
   color: var(--muted);

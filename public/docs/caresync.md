@@ -1,8 +1,8 @@
 # Nadiva: Technical Overview
 
-Nadiva is an **AI-first telehealth platform** for patients, doctors and admins: a tool-calling AI agent for booking, a clinical co-pilot and voice-to-SOAP for doctors, document reading with vision models, plus appointment booking with online payment, video consultations, medical records and lab tests. This page explains **what it is built with, how it works and how it is secured**, screen recordings from the running app appear next to the features they show.
+Nadiva is an **AI-first telehealth platform** for patients, doctors and admins: a tool-calling AI agent for booking, a clinical co-pilot and voice-to-SOAP for doctors, document reading with vision models, plus appointment booking with online payment, video consultations, medical records and lab tests. This page explains **what it is built with, how it works and how it is secured**. Short screen recordings and screenshots from the live app appear next to the features they show.
 
-> **Live app:** [nadiva.vercel.app](https://nadiva.vercel.app/) · Built and maintained by **Vikrant Chauhan** · Source code is private; a walkthrough is available on request.
+> **Live app:** [nadiva.vercel.app](https://nadiva.vercel.app/) · Try it without signing up: the home page has shared demo accounts for a patient and a doctor · Built and maintained by **Vikrant Chauhan** · Source code is private; a walkthrough is available on request. Nadiva was called CareSync until December 2026; the old address redirects here.
 
 ---
 
@@ -12,16 +12,20 @@ Nadiva is an **AI-first telehealth platform** for patients, doctors and admins: 
 |---|---|
 | **Users** | Patients, doctors (verified by an admin), admins |
 | **Backend** | Java 21 · Spring Boot 3.5 · Spring Security · Spring Data JPA · WebSocket (STOMP) |
-| **Frontend** | Angular 19 (standalone components, signals) · Tailwind CSS · RxJS |
-| **Data** | PostgreSQL (Neon) with 19 Flyway migrations · Redis for cache, locks, quotas and AI memory |
+| **Frontend** | Angular 19 (standalone components, signals) · Tailwind CSS · RxJS · public pages pre-rendered with Angular SSR |
+| **Data** | PostgreSQL (Neon) with 21 Flyway migrations · Redis for cache, locks, quotas and AI memory |
 | **AI** | Own tool-calling agent (17 tools) on Groq gpt-oss-120b / 20b · Gemini 2.5 Flash for PDFs and images · SSE streaming · rule-based triage · no MCP (MCP-ready tool layer) |
 | **Integrations** | Razorpay payments · LiveKit video · Supabase Storage (private bucket) · Resend email · Google sign-in |
 | **Hosting** | Backend in Docker on Render · Frontend on Vercel · Database on Neon |
-| **Size** | 25 REST controllers · 30 JPA entities · 33 repositories · 79 service classes · 62 test classes |
+| **Size** | 26 REST controllers · 44 JPA entities · 44 repositories · 88 service classes · 73 test classes |
 
 ---
 
 ## 1. Product: who uses it and what they can do
+
+**Visitors (no account)**
+- Ask the Nadiva assistant and try the lab report explainer from the home page.
+- Sign in to a shared demo patient or doctor account with one click. These accounts work like normal ones, but their password, profile and signed-in devices cannot be changed and data export is off (section 5).
 
 **Patients**
 - Find doctors by specialization or by describing symptoms; book a slot and pay online (UPI, card, netbanking).
@@ -39,14 +43,9 @@ Nadiva is an **AI-first telehealth platform** for patients, doctors and admins: 
 - Doctor verification (with AI certificate check), users, appointments, lab catalogue, master data.
 - Security console (sessions, IP blocks), appointment analytics, finance dashboard (revenue, refunds, failures).
 
-### Watch the full care journey
+### The full care journey
 
-One real appointment, recorded end to end in the running app (sped up 1.5x). Every AI step is a draft that a person reviews, confirms or signs.
-
-<figure class="docs-video">
-  <video src="/docs/media/care-journey.mp4" poster="/docs/media/care-journey.png" controls muted playsinline preload="metadata" aria-label="Screen recording of a full Nadiva care journey from doctor search to feedback"></video>
-  <figcaption>Recorded in the app: AI doctor search → booking with demo payment → AI pre-visit brief → AI-drafted intake → consultation and chat → AI SOAP draft → e-signature → AI after-visit summary → feedback.</figcaption>
-</figure>
+One appointment from search to feedback. Every AI step is a draft that a person reviews, confirms or signs.
 
 1. **Patient**: describes a problem; AI search suggests Cardiology; picks a slot and pays (demo mode).
 2. **Patient**: confirms the booking.
@@ -58,16 +57,23 @@ One real appointment, recorded end to end in the running app (sped up 1.5x). Eve
 8. **Doctor**: previews the full record and e-signs with their password; the visit is completed and locked.
 9. **Patient**: reads the AI after-visit summary in plain words and leaves feedback.
 
-#### Patient and doctor tours
+#### Patient and doctor portals
 
-<figure class="docs-video">
-  <video src="/docs/media/patient-tour.mp4" poster="/docs/media/patient-tour.png" controls muted playsinline preload="metadata" aria-label="Screen recording of the patient portal"></video>
-  <figcaption>Patient portal: dashboard with the AI health brief, doctor search, appointments, payments with refunds, and lab tests.</figcaption>
+Recorded in the live app, signed in to the shared demo accounts. Press play to watch.
+
+<figure class="docs-shot">
+  <video src="/docs/media/patient-tour.mp4" poster="/docs/media/patient-dashboard.webp" width="1280" height="800" controls muted playsinline preload="none" aria-label="Screen recording of the patient portal"></video>
+  <figcaption>Patient portal: the dashboard with the AI health brief, an AI doctor search ("itchy rash on my arm for a week" → dermatology), appointments, payments, lab bookings and vitals.</figcaption>
 </figure>
 
-<figure class="docs-video">
-  <video src="/docs/media/doctor-tour.mp4" poster="/docs/media/doctor-tour.png" controls muted playsinline preload="metadata" aria-label="Screen recording of the doctor portal"></video>
-  <figcaption>Doctor portal: today's top appointments, schedule, appointments, and earnings after refunds.</figcaption>
+<figure class="docs-shot">
+  <img src="/docs/media/patient-find-doctor.webp" width="1440" height="900" loading="lazy" alt="Find and book page with an AI symptom search box, filters and doctor cards">
+  <figcaption>Find a doctor: describe the problem for an AI search, or filter by specialization, name, gender, location and verification. Each card books a normal or an emergency visit.</figcaption>
+</figure>
+
+<figure class="docs-shot">
+  <video src="/docs/media/doctor-tour.mp4" poster="/docs/media/doctor-dashboard.webp" width="1280" height="800" controls muted playsinline preload="none" aria-label="Screen recording of the doctor portal"></video>
+  <figcaption>Doctor portal: the dashboard (today's appointments, patients, pending reports, calendar and quick actions), schedule, appointments, earnings after refunds, and leave management.</figcaption>
 </figure>
 
 ---
@@ -242,9 +248,9 @@ sequenceDiagram
     Note over AI,B: The model has no tool that books, cancels, reschedules or pays
 ```
 
-<figure class="docs-video">
-  <video src="/docs/media/patient-ai-booking.mp4" poster="/docs/media/patient-ai-booking.png" controls muted playsinline preload="metadata" aria-label="Screen recording of the AI booking agent"></video>
-  <figcaption>Recorded in the app: "Find a dermatologist for tomorrow after 5 pm" → doctor cards → one click → confirmation card. Nothing is booked until the patient presses Confirm &amp; Pay.</figcaption>
+<figure class="docs-shot">
+  <video src="/docs/media/patient-ai-booking.mp4" poster="/docs/media/patient-ai-booking.webp" width="1152" height="792" controls muted playsinline preload="none" aria-label="Screen recording of the AI booking agent"></video>
+  <figcaption>"I need a skin doctor for an itchy rash" → dermatologist cards, each with its earliest slot → one click → confirmation card. Nothing is booked until the patient presses Confirm &amp; Pay Now.</figcaption>
 </figure>
 
 Card buttons send fixed commands (for example "select slot 3 of doctor 12"), so a click never depends on the model re-reading free text. The same pattern appears elsewhere: the AI fills the pre-visit form but never submits it, and AI SOAP drafts must be reviewed and e-signed by the doctor.
@@ -261,9 +267,9 @@ flowchart LR
     E --> AU["Audit: decision only,<br/>never the patient's words"]
 ```
 
-<figure class="docs-video">
-  <video src="/docs/media/patient-emergency-triage.mp4" poster="/docs/media/patient-emergency-triage.png" controls muted playsinline preload="metadata" aria-label="Screen recording of emergency triage"></video>
-  <figcaption>Recorded in the app: a chest-pain message triggers the rule-based emergency notice with 112 and 108, an emergency booking option and general-medicine doctors.</figcaption>
+<figure class="docs-shot">
+  <video src="/docs/media/patient-emergency-triage.mp4" poster="/docs/media/patient-emergency-triage.webp" width="1152" height="792" controls muted playsinline preload="none" aria-label="Screen recording of emergency triage"></video>
+  <figcaption>A chest-pain message triggers the rule-based emergency notice: call buttons for 112 and 108, an emergency booking option, general-medicine doctors, and the phrase that fired ("Flagged for: chest pain").</figcaption>
 </figure>
 
 - The rules run before any AI and need no network, so the safety net works even when the model is down.
@@ -298,9 +304,9 @@ flowchart LR
     SIGN --> SUM["After-visit summary for the patient<br/>regenerated only if the record changes"]
 ```
 
-<figure class="docs-video">
-  <video src="/docs/media/doctor-copilot.mp4" poster="/docs/media/doctor-copilot.png" controls muted playsinline preload="metadata" aria-label="Screen recording of the doctor co-pilot"></video>
-  <figcaption>Recorded in the app: the co-pilot summarises one of the doctor's own patients, with each blood-pressure reading dated and tagged with its source.</figcaption>
+<figure class="docs-shot">
+  <video src="/docs/media/doctor-copilot.mp4" poster="/docs/media/doctor-copilot.webp" width="1152" height="792" controls muted playsinline preload="none" aria-label="Screen recording of the doctor co-pilot"></video>
+  <figcaption>The co-pilot summarises one of the doctor's own patients, picked with @. Each fact carries its source and date, and missing data is reported as missing rather than invented.</figcaption>
 </figure>
 
 - **Co-pilot:** the doctor picks a patient with an `@` mention (only their own patients appear); answers cite the record and date for each fact.
@@ -466,7 +472,7 @@ A detailed, explorable version of the diagram above, generated from the backend 
 
 | Component | Responsibility |
 |---|---|
-| **Angular SPA** | Three role-specific layouts (patient, doctor, admin) in one lazy-loaded app; route guards; JWT interceptor with silent refresh |
+| **Angular SPA** | Three role-specific layouts (patient, doctor, admin) in one lazy-loaded app; route guards; JWT interceptor with silent refresh; public pages pre-rendered to HTML at build time |
 | **REST API** | Stateless request handling behind Spring Security; OpenAPI documented |
 | **Real-time** | STOMP over WebSocket for consultation chat and notifications; Server-Sent Events for streaming AI replies; LiveKit for video |
 | **PostgreSQL** | System of record. Schema owned by Flyway; Hibernate only validates it |
@@ -815,6 +821,14 @@ Additional rules: unsigned draft records are visible only to their author; only 
 ### Abuse protection
 - Per-IP rate limiting (token bucket) and IP blocking; AI quotas; booking caps and slot-hold limits.
 
+### Shared demo accounts
+The demo password is printed on the home page, so anyone can sign in as the demo patient or doctor. A `DemoAccountGuard` interceptor stops one visitor from locking out or defacing the account, or from seeing the others who use it:
+- password, profile, photo, illness details and contact details cannot be changed;
+- the signed-in devices list comes back empty, because it would show other visitors' IP addresses and browsers, and those sessions cannot be ended;
+- data export (including the FHIR export) is refused with 403.
+
+Everything else works as usual, so visitors can search, chat with the AI and walk through a booking. The demo usernames come from server configuration, and the app shows a plain message instead of an error when one of these actions is blocked.
+
 ### Payments
 - No card or UPI data ever touches Nadiva servers (Razorpay Checkout collects it); amounts are server-priced; signatures and payment state are verified with Razorpay.
 
@@ -866,7 +880,7 @@ flowchart LR
 | **LiveKit** | Video consultations | Live audio and video during the visit; a room name made of the appointment number and a random id; participant id and display name | Recordings (none are made); medical records | Room tokens issued only to the assigned doctor and patient; WebRTC encryption in transit |
 | **Resend** | Email | Email address, name, one-time codes, new-device alerts | Appointment details or any health data | Only account-security emails are sent; appointment updates stay inside the app |
 | **Google** | "Sign in with Google" | The Google ID token, for verification, only when the user chooses Google | Health data | Token must be issued to Nadiva (audience check) |
-| **Vercel** | Hosts the web app | Static files only | Patient data | Strict security headers and Content-Security-Policy |
+| **Vercel** | Hosts the web app; counts visits to public pages | The web app's files; for visits to public pages (home, docs, legal pages, login and sign-up), the page address without its query string | Patient data; visits to pages inside an account; cookies (the analytics are cookie-free) | Strict security headers and Content-Security-Policy; an allowlist in the browser drops every other page before anything is sent |
 
 The API itself runs on Render: requests are processed in memory, and logs never contain request bodies, query strings or free text.
 
@@ -890,7 +904,7 @@ The API itself runs on Render: requests are processed in memory, and logs never 
 
 ## 7. Data and migrations
 
-- PostgreSQL schema managed by **19 Flyway migrations**; each recent migration documents its lock and downtime risk and has a matching rollback script.
+- PostgreSQL schema managed by **21 Flyway migrations**; each recent migration documents its lock and downtime risk and has a matching rollback script.
 - Hot-query indexes are built `CONCURRENTLY` to avoid write locks.
 - Data-fixing migrations are written to be safe to run twice and to skip themselves (with a notice) when existing data would violate a new unique index.
 - Database diagram: [dbdiagram.io/d/6970e7c2bd82f5fce22c9b1d](https://dbdiagram.io/d/6970e7c2bd82f5fce22c9b1d)
@@ -899,7 +913,7 @@ The API itself runs on Render: requests are processed in memory, and logs never 
 
 ## 8. Testing and quality
 
-- **62 backend test classes** with JUnit 5, Mockito and Spring Boot MockMvc tests on H2 in PostgreSQL mode.
+- **73 backend test classes** with JUnit 5, Mockito and Spring Boot MockMvc tests on H2 in PostgreSQL mode.
 - Focus areas: endpoint access control, `AccessGuard`, session enforcement (logout, rotation, idle and maximum lifetime), field encryption, Flyway script checks, payment rules, and the AI layer (agent loop, tool validation, triage rules, quotas, cache, memory, co-pilot access).
 - Security fixes ship with tests that reproduce the original problem.
 - AI evals and red-team suites with labelled datasets and CI gates (section 2.13).
@@ -913,7 +927,10 @@ The API itself runs on Render: requests are processed in memory, and logs never 
 - **Auth:** HTTP interceptor attaches the access token and refreshes it silently; guards protect routes by role.
 - **Real-time:** STOMP client for chat and notifications; SSE for streaming AI replies; LiveKit client for video.
 - **Payments:** the Razorpay Checkout script is loaded only when needed and allowed by name in the CSP.
-- **Accessibility and theming:** light, dark and system themes with design tokens; keyboard-friendly dialogs; screen-reader tables behind charts.
+- **Accessibility and theming:** light (default), dark and system themes with design tokens; keyboard-friendly dialogs; screen-reader tables behind charts.
+- **Pre-rendering:** the public pages (home, docs, privacy, terms, contact) are rendered to HTML at build time with Angular SSR, so search engines, AI crawlers and link previews get the full text without running JavaScript. Every other route is rendered in the browser as before.
+- **Search and link previews:** each page sets its own title, description, canonical link, and Open Graph and Twitter tags; the site also has JSON-LD, a sitemap, `robots.txt` and `llms.txt`.
+- **Analytics:** cookie-free Vercel Web Analytics, loaded only on the production domain. A filter in the browser drops any page that is not on the public allowlist and strips query strings before an event is sent, so nothing from inside an account is counted.
 
 ---
 
@@ -1026,6 +1043,13 @@ flowchart LR
 - **What I did:** one refund job that finds paid bookings whose visit ended up cancelled, whatever cancelled it, and applies a single policy (100% if the doctor or clinic cancels or the patient cancels 24+ hours ahead, 50% later). The cancel dialog previews the refund using the same policy code.
 - **Result:** every cancellation path refunds correctly, including ones added in future, and patients see the amount before they confirm.
 
+### Frontend
+
+**15. Pre-rendering under a strict Content-Security-Policy**
+- **Problem:** the public pages were an empty shell until JavaScript ran, so crawlers and link previews saw almost no text. Pre-rendering fixes that, but three things got in the way: Angular's event replay adds an inline script, which the CSP (`script-src 'self'`) blocks; the docs page loads this Markdown file over HTTP after start-up, so a build-time render would capture an empty page; and the docs page rewrites its own HTML (diagrams, table of contents), which breaks hydration.
+- **What I did:** kept hydration but turned off event replay. On the server the docs page reads the Markdown from disk through an injection token, and `PendingTasks` makes the render wait for it. The finished HTML goes to the browser through `TransferState`, so it is not fetched and parsed twice. The docs article opts out of hydration, so its client-side changes never clash with the server's HTML. API calls on the home page run only in the browser, so the build never calls the live backend.
+- **Result:** home, docs and the legal pages ship as full HTML with their own titles and preview tags, the CSP is unchanged, and the rest of the app still renders in the browser.
+
 ---
 
 ## 11. Key engineering decisions
@@ -1038,15 +1062,17 @@ flowchart LR
 | Refund job instead of refund calls in each cancel path | Cancellations happen in many places; one job cannot be forgotten by new code |
 | Single merchant account, earnings display only | Paying doctors directly needs a licensed split-payment product (e.g. Razorpay Route) and KYC per doctor |
 | Flyway with validate mode | The database is the contract; drift fails fast at startup instead of corrupting data |
+| Pre-render only the public pages | They are what crawlers and link previews see; pages inside an account depend on the signed-in user and gain nothing from build-time HTML |
+| Shared demo accounts with server-side limits | Visitors can try the real app without signing up, and the limits live in the API, so no client can bypass them |
 
 ---
 
 ## 12. Honest limitations and roadmap
 
 - Doctor payouts would need Razorpay Route (linked accounts, KYC) once the business is registered.
-- Free-tier hosting means cold starts after idle periods.
-- **Next:** appointment reminders on WhatsApp/SMS, waitlist for full slots, error monitoring, a staging environment with its own database branch, and consent screens aligned with India's DPDP Act 2023.
+- Free-tier hosting means cold starts after idle periods. An uptime check calls the API every 5 minutes, which keeps it awake and reports outages, but the first request after a restart is still slow.
+- **Next:** appointment reminders on WhatsApp/SMS, waitlist for full slots, error monitoring, a staging environment with its own database branch, and fuller consent management under India's DPDP Act 2023 (today sign-up records when consent was given and which version of the text the user saw).
 
 ---
 
-*Want a code walkthrough or a live demo? Contact Vikrant Chauhan.*
+*Want a code walkthrough or a live demo? [Contact Vikrant Chauhan](/contact).*
