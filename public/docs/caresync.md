@@ -880,7 +880,7 @@ flowchart LR
 | **LiveKit** | Video consultations | Live audio and video during the visit; a room name made of the appointment number and a random id; participant id and display name | Recordings (none are made); medical records | Room tokens issued only to the assigned doctor and patient; WebRTC encryption in transit |
 | **Resend** | Email | Email address, name, one-time codes, new-device alerts | Appointment details or any health data | Only account-security emails are sent; appointment updates stay inside the app |
 | **Google** | "Sign in with Google" | The Google ID token, for verification, only when the user chooses Google | Health data | Token must be issued to Nadiva (audience check) |
-| **Vercel** | Hosts the web app; counts visits to public pages | The web app's files; for visits to public pages (home, docs, legal pages, login and sign-up), the page address without its query string | Patient data; visits to pages inside an account; cookies (the analytics are cookie-free) | Strict security headers and Content-Security-Policy; an allowlist in the browser drops every other page before anything is sent |
+| **Vercel** | Hosts the web app; counts visits to public pages | The web app's files; for visits to public pages (home, the patient and doctor pages, help centre, blog, docs, legal pages, login and sign-up), the page address without its query string | Patient data; visits to pages inside an account; cookies (the analytics are cookie-free) | Strict security headers and Content-Security-Policy; an allowlist in the browser drops every other page before anything is sent |
 
 The API itself runs on Render: requests are processed in memory, and logs never contain request bodies, query strings or free text.
 

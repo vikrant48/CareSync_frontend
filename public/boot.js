@@ -47,12 +47,15 @@
 (function () {
   try {
     if (location.hostname !== 'nadiva.vercel.app') return;
-    var PUBLIC = ['', '/home', '/docs', '/privacy', '/terms', '/contact', '/login', '/register'];
+    var PUBLIC = ['', '/home', '/docs', '/privacy', '/terms', '/contact', '/login', '/register', '/for-patients',
+      '/for-doctors', '/help', '/blog'];
+    // Every help guide and blog post is public too (one path segment after the prefix, nothing else)
+    var PUBLIC_PREFIX = /^\/(help|blog)\/[a-z0-9-]+$/;
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     window.va('beforeSend', function (event) {
       var url = new URL(event.url);
       var path = url.pathname.replace(/\/+$/, '');
-      if (PUBLIC.indexOf(path) === -1) return null;
+      if (PUBLIC.indexOf(path) === -1 && !PUBLIC_PREFIX.test(path)) return null;
       event.url = url.origin + (path || '/');
       return event;
     });

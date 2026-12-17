@@ -93,7 +93,7 @@ import { LegalPageComponent } from './legal-page.component';
         <p>
           The app keeps your sign-in, your settings (such as light or dark theme), unfinished pre-visit form drafts and
           the home-page assistant conversation in your browser's storage. Nadiva does not use advertising trackers or
-          cookies. To count visits to its public pages (home, docs, legal pages, login and sign-up), it uses Vercel Web
+          cookies. To count visits to its public pages (home, the patient and doctor pages, help centre, blog, docs, legal pages, login and sign-up), it uses Vercel Web
           Analytics, which sets no cookies and records only the page address, not who you are. Pages inside your
           account are never counted. On a shared device, log out when you finish.
         </p>
