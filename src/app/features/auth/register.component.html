@@ -343,9 +343,14 @@
     <label for="reg-consent-agree"
         class="mt-4 flex items-start gap-3 rounded-xl border p-3 cursor-pointer transition"
         [class]="consentTicked ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20' : 'border-gray-200 dark:border-gray-700'">
-        <input id="reg-consent-agree" type="radio" name="reg-consent" [checked]="consentTicked"
-            (change)="consentTicked = true" data-autofocus
-            class="mt-0.5 h-4 w-4 shrink-0 border-gray-300 text-emerald-600 focus:ring-emerald-500" />
+        <!-- Real checkbox kept for keyboard and screen readers; the box next to it shows the state clearly -->
+        <input id="reg-consent-agree" type="checkbox" [checked]="consentTicked"
+            (change)="consentTicked = $any($event.target).checked" data-autofocus class="peer sr-only" />
+        <span aria-hidden="true"
+            class="mt-0.5 grid place-items-center h-5 w-5 shrink-0 rounded-md border-2 transition-colors motion-reduce:transition-none peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-500 peer-focus-visible:ring-offset-2 dark:peer-focus-visible:ring-offset-gray-900"
+            [class]="consentTicked ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white dark:bg-gray-800 border-gray-400 dark:border-gray-500 text-transparent'">
+            <i class="fa-solid fa-check text-[11px]"></i>
+        </span>
         <span class="text-sm font-medium text-gray-800 dark:text-gray-100">
             I agree to Nadiva processing my personal and health information as described above.
         </span>

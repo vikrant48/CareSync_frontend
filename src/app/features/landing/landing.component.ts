@@ -136,18 +136,48 @@ export class LandingComponent implements AfterViewInit {
     },
   ];
 
-  readonly steps = [
+  /** The patient journey strip: only what the app really does (no delivery or home collection) */
+  readonly journey = [
+    { title: 'Find a doctor', body: 'By specialty, or describe how you feel.' },
+    { title: 'Book and pay', body: 'Pick a free slot. The fee shows before you confirm.' },
+    { title: 'Pre-visit form', body: 'Tell your doctor what is wrong before you meet.' },
+    { title: 'Video visit', body: 'In your browser, on a phone or computer. No app.' },
+    { title: 'Prescription', body: 'Signed by your doctor, ready to download as a PDF.' },
+    { title: 'Lab tests', body: 'Book tests and get reports explained in plain words.' },
+    { title: 'Follow-up', body: 'Chat with your doctor. Your history stays for next time.' },
+  ];
+
+  /** Doctor workspace card: the real order of a visit in the doctor portal */
+  readonly doctorWorkspace = [
+    { icon: 'fa-solid fa-calendar-check', title: "Today's appointments", body: 'Open each visit with the patient\'s history at hand.', action: 'Open' },
+    { icon: 'fa-solid fa-clipboard-list', title: 'Pre-visit brief', body: "An AI summary of the patient's own answers, before you start.", action: 'Read' },
+    { icon: 'fa-solid fa-microphone', title: 'Notes by voice', body: 'Dictate, and the AI drafts SOAP notes for you to check.', action: 'Dictate' },
+    { icon: 'fa-solid fa-file-signature', title: 'Sign and close', body: 'Preview the record and e-sign it. The visit is then locked.', action: 'Sign' },
+  ];
+
+  readonly doctorHighlights = [
+    'A clinical co-pilot that answers about your own patients, with sources',
+    'Weekly schedule, leave days and appointment requests',
+    'Earnings after refunds, in one view',
+  ];
+
+  /** "Why trust Nadiva": each point is a safeguard the backend really has (docs section 5) */
+  readonly trustPoints = [
     {
-      title: 'Create your account',
-      body: 'Name, email, mobile number, username and password. Date of birth and the rest can wait for your profile.',
+      title: 'Every doctor is checked by a person',
+      body: 'An admin reviews each doctor\'s certificates before marking them verified. The AI can help read a certificate, but it never decides.',
     },
     {
-      title: 'Pick a doctor and a time',
-      body: 'Compare doctors in the specialty you need, check their fees, and choose a free slot.',
+      title: 'Your records open only for the right people',
+      body: 'Every request for a record is checked against who is asking, and every request is logged, including the ones that are refused.',
     },
     {
-      title: 'Consult, then keep the record',
-      body: 'Prescription, notes and reports stay in your history, ready for the next doctor you see.',
+      title: 'Encrypted, and signed records stay as signed',
+      body: 'Sensitive details and AI chats are stored encrypted. Once a doctor e-signs a visit record, it is locked and cannot be edited.',
+    },
+    {
+      title: 'You stay in control of your account',
+      body: 'See every device signed in to your account and sign it out. Download all your data at any time, including a FHIR copy for other providers.',
     },
   ];
 

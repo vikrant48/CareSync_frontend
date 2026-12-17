@@ -11,11 +11,12 @@ import { SeoService } from './core/services/seo.service';
 import { OfflineBannerComponent } from './shared/offline-banner.component';
 import { ConfirmDialogComponent } from './shared/ui/confirm-dialog.component';
 import { ToastContainerComponent } from './shared/toast-container.component';
+import { ExploreMenuComponent } from './shared/explore-menu.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, CommonModule, OfflineBannerComponent, ConfirmDialogComponent, ToastContainerComponent],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, CommonModule, OfflineBannerComponent, ConfirmDialogComponent, ToastContainerComponent, ExploreMenuComponent],
   templateUrl: './app.component.html',
 })
 export class AppComponent {

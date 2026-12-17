@@ -258,19 +258,86 @@
   </section>
   }
 
-  <!-- How it works -->
-  <section aria-labelledby="steps-title" class="py-14 sm:py-16">
+  <!-- Patient journey: every step of a visit, numbered on one line (vertical on phones, across from lg) -->
+  <section aria-labelledby="journey-title"
+    class="py-14 sm:py-20 mb-14 sm:mb-16 text-emerald-950 dark:text-white bg-white dark:bg-gray-950 border-y border-gray-200 dark:border-gray-800">
     <div class="container mx-auto px-4 sm:px-6">
-      <h2 id="steps-title" class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">How it works</h2>
-      <ol class="mt-8 grid md:grid-cols-3 gap-6 md:gap-8">
-        @for (step of steps; track step.title; let i = $index) {
-        <li class="relative">
-          <span class="font-display text-sm font-bold text-emerald-700 dark:text-emerald-400">Step {{ i + 1 }}</span>
-          <h3 class="mt-1 text-lg font-semibold text-gray-900 dark:text-white">{{ step.title }}</h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{{ step.body }}</p>
+      <p class="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-200">From first search to follow-up</p>
+      <h2 id="journey-title" class="mt-3 max-w-3xl text-3xl sm:text-4xl font-bold leading-tight">Your whole visit, start to finish, in one place.</h2>
+      <p class="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-gray-700 dark:text-emerald-50/90">
+        What you share at one step carries on to the next, so your doctor sees the full picture and your records stay complete.
+      </p>
+
+      <ol class="relative mt-10 lg:mt-14 grid gap-7 lg:grid-cols-7 lg:gap-4">
+        <!-- The line behind the circles: down the circle centres on phones, across them from lg -->
+        <span aria-hidden="true"
+          class="absolute left-6 top-6 bottom-6 w-px bg-emerald-300 dark:bg-white/30 lg:left-[7.15%] lg:right-[7.15%] lg:bottom-auto lg:w-auto lg:h-px"></span>
+        @for (step of journey; track step.title; let i = $index) {
+        <li class="relative flex gap-4 lg:flex-col lg:items-center lg:text-center">
+          <span aria-hidden="true"
+            class="relative z-10 grid place-items-center shrink-0 w-12 h-12 rounded-full border-2 border-emerald-300 dark:border-white/40 bg-white dark:bg-emerald-950 text-emerald-700 dark:text-white font-display text-sm font-bold">
+            {{ (i + 1 > 9 ? '' : '0') + (i + 1) }}
+          </span>
+          <div class="min-w-0 pt-1 lg:pt-0 lg:mt-4">
+            <h3 class="text-base font-semibold"><span class="sr-only">Step {{ i + 1 }}: </span>{{ step.title }}</h3>
+            <p class="mt-1 text-sm leading-relaxed text-gray-600 dark:text-emerald-50/80">{{ step.body }}</p>
+          </div>
         </li>
         }
       </ol>
+    </div>
+  </section>
+
+  <!-- Doctor workspace: a preview card of a visit's steps (left from lg) and the pitch (first on phones) -->
+  <section aria-labelledby="workspace-title" class="pb-14 sm:pb-20">
+    <div class="container mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">For doctors</p>
+        <h2 id="workspace-title" class="mt-3 text-3xl sm:text-4xl font-bold leading-tight text-gray-900 dark:text-white">
+          The AI prepares the paperwork. You decide and sign.
+        </h2>
+        <p class="mt-4 text-base sm:text-lg leading-relaxed text-gray-600 dark:text-gray-400">
+          Nadiva drafts what surrounds each visit, from the intake summary to the SOAP notes, so you can give the visit
+          itself your full attention. The AI never writes to a record: you review, save and sign.
+        </p>
+        <ul class="mt-6 space-y-3">
+          @for (point of doctorHighlights; track point) {
+          <li class="flex items-start gap-3 font-semibold text-gray-900 dark:text-white">
+            <span aria-hidden="true" class="mt-1.5 grid place-items-center w-4 h-4 shrink-0 rounded-full bg-emerald-100 dark:bg-emerald-900/60">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400"></span>
+            </span>
+            {{ point }}
+          </li>
+          }
+        </ul>
+        <a routerLink="/register" class="mt-8 inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800 transition-colors motion-reduce:transition-none">
+          Join as a doctor <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <!-- Illustration only: the pills mirror the buttons in the doctor portal but do nothing here -->
+      <figure class="lg:order-first rounded-3xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-xl shadow-gray-200/60 dark:shadow-none">
+        <figcaption class="px-6 sm:px-8 py-6 bg-gradient-to-br from-emerald-800 to-teal-700 dark:from-emerald-950 dark:to-teal-900 text-white">
+          <span class="block text-xs font-bold uppercase tracking-[0.18em] text-emerald-200">Doctor workspace</span>
+          <span class="mt-2 block text-lg sm:text-xl font-bold">Every visit, one step at a time</span>
+        </figcaption>
+        <ul class="divide-y divide-gray-200 dark:divide-gray-800">
+          @for (row of doctorWorkspace; track row.title) {
+          <li class="flex items-center gap-4 px-6 sm:px-8 py-5">
+            <span aria-hidden="true" class="grid place-items-center w-12 h-12 shrink-0 rounded-xl bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">
+              <i [class]="row.icon"></i>
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block font-semibold text-gray-900 dark:text-white">{{ row.title }}</span>
+              <span class="mt-0.5 block text-sm text-gray-600 dark:text-gray-400">{{ row.body }}</span>
+            </span>
+            <span aria-hidden="true" class="hidden sm:inline-flex shrink-0 items-center h-9 px-4 rounded-full border border-emerald-200 dark:border-emerald-800 bg-emerald-50/60 dark:bg-emerald-900/30 text-sm font-semibold text-emerald-800 dark:text-emerald-300">
+              {{ row.action }}
+            </span>
+          </li>
+          }
+        </ul>
+      </figure>
     </div>
   </section>
 
@@ -299,6 +366,36 @@
           Join as a doctor <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
         </a>
       </div>
+    </div>
+  </section>
+
+  <!-- Trust: numbered safeguards (each one is in public/docs/caresync.md, section 5); heading sticks on wide screens -->
+  <section aria-labelledby="trust-title" class="py-14 sm:py-20 bg-gray-50 dark:bg-gray-900/50 border-y border-gray-200 dark:border-gray-800">
+    <div class="container mx-auto px-4 sm:px-6 grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-20 items-start">
+      <div class="lg:sticky lg:top-24">
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">Why trust Nadiva</p>
+        <h2 id="trust-title" class="mt-3 text-3xl sm:text-4xl font-bold leading-tight text-gray-900 dark:text-white">
+          Health records deserve more than a password.
+        </h2>
+        <p class="mt-4 text-base sm:text-lg leading-relaxed text-gray-600 dark:text-gray-400">
+          Nadiva is built in layers, and each check assumes the one before it might fail. This is what that means for you.
+        </p>
+        <a routerLink="/docs" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">
+          Read how Nadiva is secured <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <ol class="border-t border-gray-200 dark:border-gray-800">
+        @for (item of trustPoints; track item.title; let i = $index) {
+        <li class="grid grid-cols-[3rem_minmax(0,1fr)] sm:grid-cols-[4.5rem_minmax(0,1fr)] gap-2 py-4 sm:py-5 border-b border-gray-200 dark:border-gray-800">
+          <span aria-hidden="true" class="pt-1 font-display text-sm font-bold text-emerald-700 dark:text-emerald-400">{{ (i + 1 > 9 ? '' : '0') + (i + 1) }}</span>
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">{{ item.title }}</h3>
+            <p class="mt-2 text-base leading-relaxed text-gray-600 dark:text-gray-400">{{ item.body }}</p>
+          </div>
+        </li>
+        }
+      </ol>
     </div>
   </section>
 
