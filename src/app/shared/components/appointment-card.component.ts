@@ -233,7 +233,11 @@ export class AppointmentCardComponent {
             medicines: medicinesList.length > 0 ? medicinesList : undefined,
             prescriptionNotes: medHistory?.notes || soap?.notes || (medHistory?.treatment || soap?.treatment ? `Treatment Plan: ${medHistory?.treatment || soap?.treatment}` : undefined),
             verificationUrl: `https://nadiva.vercel.app/verify/prescription/${aptId}`,
-            soapReport: soapReport
+            soapReport: soapReport,
+            // Stamp of the doctor's e-signature: handwritten image, typed name, date and time
+            signatureImage: soap?.signatureImage || undefined,
+            signedByName: soap?.signedByName || undefined,
+            signedAt: soap?.signedAt || medHistory?.signedAt || undefined
         });
     }
 }

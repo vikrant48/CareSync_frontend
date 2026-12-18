@@ -185,6 +185,10 @@ export interface SoapReportDto {
     isDraft?: boolean;
     isSigned?: boolean;
     signedAt?: string;
+    /** Name the doctor typed when signing (signed records only) */
+    signedByName?: string;
+    /** Handwritten signature as a PNG data URL (signed records only) */
+    signatureImage?: string;
 }
 
 export interface AppointmentAnalyticsResponse {
@@ -259,9 +263,9 @@ export interface CompletionPreview {
 export interface ESignCompletionRequest {
     appointmentId: number;
     doctorNameTyped: string;
-    password: string;
     declarationAccepted: boolean;
-    signatureImageUrl?: string;
+    /** Handwritten signature as a PNG data URL (drawn now or the doctor's saved one) */
+    signatureImage: string;
 }
 
 export interface ESignCompletionResponse {

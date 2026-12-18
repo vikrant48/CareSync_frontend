@@ -65,6 +65,18 @@ export interface PrescriptionPdfData {
     notes?: string;
   };
   verificationUrl?: string;
+  /** Doctor's handwritten signature (PNG data URL), drawn above the name */
+  signatureImage?: string;
+  /** Name the doctor typed when signing; falls back to "Dr. {doctorName}" */
+  signedByName?: string;
+  /** When the doctor signed, as the server sends it (ISO local date-time, India time) */
+  signedAt?: string;
+}
+
+/** "2026-12-18T12:41:14" -> "18/12/2026 12:41"; read as written, so the signer's time zone is kept. */
+export function formatSignedAt(value?: string): string | null {
+  const match = value ? /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(value) : null;
+  return match ? `${match[3]}/${match[2]}/${match[1]} ${match[4]}:${match[5]}` : null;
 }
 
 @Injectable({
@@ -801,17 +813,14 @@ export class PdfService {
       renderSoapBlock('Objective (O) - Clinical Observations & Findings', data.soapReport?.objective);
       renderSoapBlock('Assessment (A) - Clinical Synthesis & Diagnosis', data.soapReport?.assessment);
       renderSoapBlock('Plan (P) - Treatment Strategy & Follow-up', data.soapReport?.plan);
+      y = pageY;
     }
 
-    // 8. Footer & Digital Signature (Rendered on final page)
-    doc.setFontSize(9);
-    doc.setFont('helvetica', 'bold');
-    doc.setTextColor(30, 41, 59);
-    doc.text(`Dr. ${data.doctorName}`, 150, 260);
-    doc.setFontSize(8);
-    doc.setFont('helvetica', 'italic');
-    doc.setTextColor(148, 163, 184);
-    doc.text('(Digitally Signed & Validated)', 142, 264);
+    // 8. Signature block (final page): handwritten signature, then name, then signing date and time
+    if (y > 226) {
+      doc.addPage();
+    }
+    this.drawSignatureBlock(doc, data);
 
     doc.line(16, 272, 194, 272);
     doc.setFontSize(7);
@@ -824,5 +833,51 @@ export class PdfService {
     const cleanPatientName = (data.patientName || 'Patient').replace(/[^a-zA-Z0-9]/g, '_');
     const fileName = `Nadiva_Prescription_${cleanPatientName}_Appt_${data.appointmentId}.pdf`;
     doc.save(fileName);
+  }
+
+  /** Centred under x=165, between y=228 and y=268, so it never meets the footer rule at y=272. */
+  private drawSignatureBlock(doc: jsPDF, data: PrescriptionPdfData): void {
+    const centerX = 165;
+    const imageBottom = 248;
+
+    if (data.signatureImage) {
+      try {
+        const props = doc.getImageProperties(data.signatureImage);
+        const maxW = 52;
+        const maxH = 18;
+        const scale = Math.min(maxW / props.width, maxH / props.height);
+        const w = props.width * scale;
+        const h = props.height * scale;
+        doc.addImage(data.signatureImage, 'PNG', centerX - w / 2, imageBottom - h, w, h);
+      } catch (err) {
+        console.error('Could not draw the signature image', err);
+      }
+    }
+
+    doc.setDrawColor(203, 213, 225);
+    doc.line(centerX - 30, imageBottom + 1.5, centerX + 30, imageBottom + 1.5);
+
+    const typed = (data.signedByName || '').trim().replace(/\s+/g, ' ');
+    const account = (data.doctorName || '').trim().replace(/\s+/g, ' ');
+    const name = typed || (/^dr\.?\s/i.test(account) ? account : `Dr. ${account}`);
+    doc.setFontSize(9.5);
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(30, 41, 59);
+    doc.text(name, centerX, imageBottom + 7, { align: 'center' });
+
+    const signedOn = formatSignedAt(data.signedAt);
+    let lineY = imageBottom + 12;
+    if (signedOn) {
+      doc.setFontSize(8);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(71, 85, 105);
+      doc.text(`Signed on ${signedOn}`, centerX, lineY, { align: 'center' });
+      lineY += 4.5;
+    }
+
+    doc.setFontSize(7.5);
+    doc.setFont('helvetica', 'italic');
+    doc.setTextColor(148, 163, 184);
+    doc.text('(Digitally Signed & Validated)', centerX, lineY, { align: 'center' });
   }
 }

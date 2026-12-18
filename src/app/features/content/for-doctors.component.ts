@@ -21,7 +21,7 @@ export class ForDoctorsComponent {
       { icon: 'fa-solid fa-clipboard-user', title: 'Know the patient before the call', body: 'Patients fill a pre-visit form in their own words. You get it with an AI summary, plus a one-screen brief of your next patient.', guide: 'run-a-consultation' },
       { icon: 'fa-solid fa-microphone', title: 'Notes from your voice', body: 'Dictate, and the AI scribe drafts the SOAP note. Speech is turned into text in your browser; every AI field is marked for you to check.', guide: 'run-a-consultation' },
       { icon: 'fa-solid fa-user-doctor', title: 'A co-pilot that cites', body: 'Ask about one of your own patients. Each fact in the answer comes with its source and date, so you can verify it.', guide: 'clinical-co-pilot' },
-      { icon: 'fa-solid fa-file-signature', title: 'E-signed records', body: 'Preview the full record and sign with your password. Signed records are locked, and patients only ever see signed versions.', guide: 'run-a-consultation' },
+      { icon: 'fa-solid fa-file-signature', title: 'E-signed records', body: 'Preview the full record and sign by drawing or with your saved signature. Signed records are locked, and patients only ever see signed versions.', guide: 'run-a-consultation' },
       { icon: 'fa-solid fa-indian-rupee-sign', title: 'Schedule and earnings', body: 'See today\'s visits and calendar, block dates with Leave Management, and track earnings after refunds.', guide: 'availability-and-leave' },
     ],
     stepsTitle: 'How to join',

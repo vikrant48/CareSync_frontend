@@ -226,7 +226,7 @@ After the visit, the doctor writes your medical record and **e-signs** it. Once 
 
 ## Where to find it
 Open **My Appointments** and then the visit. There you can see:
-- the doctor's record and prescription, which you can download as a PDF;
+- the doctor's record and prescription, which you can download as a PDF. It shows the doctor's signature, name, and the date and time they signed;
 - a **visit summary** in plain words, written by Nadiva AI from the signed record. It explains what was found and what to do next, but the doctor's record is what counts.
 
 You only ever see the signed record, never a draft.
@@ -338,7 +338,7 @@ Open **Leave Management**, choose the dates and leave type, add a reason and pre
     category: 'doctors',
     title: 'Run a consultation from booking to e-signature',
     summary: 'Accept the visit, review the pre-visit form, consult by video, write the record with the AI scribe and e-sign it.',
-    keywords: 'consultation workflow accept start video soap scribe dictation medical record e-sign complete intake',
+    keywords: 'consultation workflow accept start video soap scribe dictation medical record e-sign signature draw saved complete intake',
     updated: CHECKED,
     body: `
 Open the appointment from **Appointments**. The buttons change with each stage.
@@ -360,7 +360,7 @@ Press **Proceed to Medical Record Stage**. Then either:
 Every AI-written field is marked for you to check. Empty fields stay empty rather than being invented.
 
 ## 5. Sign and complete
-Press **Move to Complete & Review**, then **Preview & E-Sign Visit**. Check the full record and sign with your password. The visit is completed and the record is locked; the patient then sees it with a plain-words summary.
+Press **Move to Complete & Review**, then **Preview & E-Sign Visit**. Check the full record, then sign: choose **Saved** to use your saved signature, or **Draw** to sign with your mouse, finger or stylus. Tick **Save this signature for future visits** to reuse it next time. The visit is completed and the record is locked; the patient then sees it with a plain-words summary, and their prescription PDF shows your signature, name, and the date and time you signed.
 `,
   },
   {

@@ -54,7 +54,7 @@ One appointment from search to feedback. Every AI step is a draft that a person 
 5. **Doctor**: reviews the AI intake summary and starts the consultation.
 6. **Doctor**: chats with the patient in real time and opens the medical record stage.
 7. **Doctor**: the AI scribe turns the visit notes into a SOAP draft; the doctor reviews and saves it.
-8. **Doctor**: previews the full record and e-signs with their password; the visit is completed and locked.
+8. **Doctor**: previews the full record and e-signs it with a handwritten signature (drawn on the spot or saved earlier); the visit is completed and locked, and the prescription PDF shows the signature, name, and date and time of signing.
 9. **Patient**: reads the AI after-visit summary in plain words and leaves feedback.
 
 #### Patient and doctor portals
@@ -823,7 +823,7 @@ Additional rules: unsigned draft records are visible only to their author; only 
 
 ### Shared demo accounts
 The demo password is printed on the home page, so anyone can sign in as the demo patient or doctor. A `DemoAccountGuard` interceptor stops one visitor from locking out or defacing the account, or from seeing the others who use it:
-- password, profile, photo, illness details and contact details cannot be changed;
+- password, profile, photo, saved signature, illness details and contact details cannot be changed (the demo doctor can still sign a visit with a drawn signature);
 - the signed-in devices list comes back empty, because it would show other visitors' IP addresses and browsers, and those sessions cannot be ended;
 - data export (including the FHIR export) is refused with 403.
 
