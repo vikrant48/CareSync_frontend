@@ -243,8 +243,8 @@
 
   </app-page-container>
 
-  <!-- Error Alert -->
-  <div *ngIf="error()" class="fixed bottom-6 right-6 z-50 animate-in fade-in slide-in-from-bottom-4">
+  <!-- Error Alert: above the phone tab bar (fixed-above-mobile-nav) and inside the screen edges -->
+  <div *ngIf="error()" class="fixed left-4 right-4 sm:left-auto sm:right-6 fixed-above-mobile-nav mb-3 xl:mb-6 z-[70] animate-in fade-in slide-in-from-bottom-4">
     <div
       class="bg-[var(--panel)] border border-[#ef4444]/50 p-4 rounded-2xl shadow-2xl flex items-start gap-3 max-w-md backdrop-blur-md text-[var(--text)]">
       <i class="fa-solid fa-circle-exclamation text-[#ef4444] mt-0.5" aria-hidden="true"></i>

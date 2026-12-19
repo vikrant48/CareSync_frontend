@@ -15,7 +15,7 @@ import { ModalShellComponent } from './ui/modal-shell.component';
       [showHeader]="false"
       [hasFooter]="true"
       maxWidthClass="max-w-4xl"
-      zIndexClass="z-[100]"
+      zIndexClass="z-[120]"
       panelClass="bg-slate-900 border border-slate-800 rounded-3xl text-slate-100"
       bodyClass="p-5 sm:p-7 space-y-6"
       footerClass="px-6 py-4 bg-slate-900 border-t border-slate-800"

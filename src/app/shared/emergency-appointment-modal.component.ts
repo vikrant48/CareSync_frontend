@@ -19,7 +19,7 @@ import { doctorDisplayName, doctorInitial as getDoctorInitial } from './utils/do
       [hasFooter]="true"
       footerClass="p-0 border-0"
       maxWidthClass="max-w-lg"
-      zIndexClass="z-[80]"
+      zIndexClass="z-[110]"
       panelClass="bg-white dark:bg-gray-900 text-[var(--text)] border border-red-200 dark:border-red-900/40 rounded-2xl relative overflow-hidden flex flex-col w-full mx-auto shadow-2xl !mb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] sm:!mb-0 !max-h-[calc(100dvh-7.5rem)] sm:!max-h-[85dvh]"
       bodyClass="p-0 overflow-hidden flex flex-col min-h-0"
       ariaLabel="Emergency appointment confirmation"

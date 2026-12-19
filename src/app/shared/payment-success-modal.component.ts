@@ -13,7 +13,7 @@ import { PdfService, PaymentReceiptData } from '../core/services/pdf.service';
     <app-modal-shell [open]="isVisible" title="Payment Successful!" subtitle="Your transaction has been processed securely."
       titleId="payment-success-title" icon="fa-solid fa-check"
       iconWrapClass="bg-emerald-500/15 text-emerald-700 dark:text-emerald-400" maxWidthClass="max-w-lg"
-      zIndexClass="z-[110]" bodyClass="p-4 sm:p-6 space-y-4" footerClass="p-4 grid grid-cols-1 sm:grid-cols-2 gap-2"
+      zIndexClass="z-[130]" bodyClass="p-4 sm:p-6 space-y-4" footerClass="p-4 grid grid-cols-1 sm:grid-cols-2 gap-2"
       [hasFooter]="true" (close)="closeModal()">
 
       <div class="bg-[var(--bg)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3.5">

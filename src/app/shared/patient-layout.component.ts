@@ -60,13 +60,17 @@ export class PatientLayoutComponent implements OnInit {
   ];
 
   readonly tabs: AppShellTab[] = [
-    { label: 'Home', icon: 'fa-solid fa-house', link: '/patient' },
+    // exact: otherwise Home stays highlighted on every /patient/... page
+    { label: 'Home', icon: 'fa-solid fa-house', link: '/patient', exact: true },
+    { label: 'Book', icon: 'fa-solid fa-calendar-plus', link: '/patient/book-appointment' },
+    { label: 'Ask AI', icon: 'fa-solid fa-robot', opensAssistant: true },
+    { label: 'Visits', icon: 'fa-solid fa-calendar-check', link: '/patient/appointments' },
     { label: 'Menu', icon: 'fa-solid fa-bars', opensMenu: true },
-    { label: 'Profile', icon: 'fa-solid fa-user', link: '/patient/profile' },
   ];
 
   readonly menuLinks: AppShellLink[] = [
     { label: 'Dashboard', icon: 'fa-solid fa-house', link: '/patient' },
+    { label: 'Profile', icon: 'fa-solid fa-id-badge', link: '/patient/profile' },
     { label: 'Book Appointment', icon: 'fa-solid fa-calendar-plus', link: '/patient/book-appointment' },
     { label: 'My Appointments', icon: 'fa-solid fa-calendar-check', link: '/patient/appointments' },
     { label: 'Reports', icon: 'fa-solid fa-chart-line', link: '/patient/reports' },

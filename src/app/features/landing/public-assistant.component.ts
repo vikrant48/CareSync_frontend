@@ -71,10 +71,12 @@ export function answeredExchanges(messages: ChatItem[]): PublicAssistantTurn[] {
     @if (!backendStatus.isConnecting() && !expanded()) {
     <button #fab type="button" (click)="toggle()"
       [attr.aria-expanded]="isOpen()" aria-controls="public-assistant-panel"
-      class="fixed right-4 md:right-6 md:bottom-6 z-[60] inline-flex items-center gap-2 h-12 pl-4 pr-5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-[0_12px_28px_-10px_rgba(5,150,105,0.6)] focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300 transition-colors motion-reduce:transition-none"
+      [attr.aria-label]="isOpen() ? 'Close Ask Nadiva' : 'Ask Nadiva'"
+      class="fixed right-4 md:right-6 md:bottom-6 z-[60] inline-flex items-center justify-center gap-2 h-12 w-12 sm:w-auto sm:pl-4 sm:pr-5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-[0_12px_28px_-10px_rgba(5,150,105,0.6)] focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300 transition-colors motion-reduce:transition-none"
       [ngClass]="stickyBarVisible ? 'bottom-[calc(5.25rem+env(safe-area-inset-bottom,0px))]' : 'bottom-4'">
       <i class="fa-solid" [class.fa-comments]="!isOpen()" [class.fa-xmark]="isOpen()" aria-hidden="true"></i>
-      <span>{{ isOpen() ? 'Close' : 'Ask Nadiva' }}</span>
+      <!-- Phones: icon only, so the button covers less of the page -->
+      <span class="max-sm:sr-only">{{ isOpen() ? 'Close' : 'Ask Nadiva' }}</span>
     </button>
     }
 

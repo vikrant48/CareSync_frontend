@@ -83,12 +83,13 @@ export class DoctorLayoutComponent implements OnInit {
   readonly tabs: AppShellTab[] = [
     { label: 'Home', icon: 'fa-solid fa-house', link: '/doctor', exact: true },
     { label: 'Today', icon: 'fa-solid fa-calendar-day', link: '/doctor/schedule' },
+    { label: 'Ask AI', icon: 'fa-solid fa-robot', opensAssistant: true },
     { label: 'Appts', icon: 'fa-solid fa-calendar-check', link: '/doctor/appointments' },
-    { label: 'Profile', icon: 'fa-solid fa-user-doctor', link: '/doctor/profile' },
     { label: 'Menu', icon: 'fa-solid fa-bars', opensMenu: true },
   ];
 
   readonly menuLinks: AppShellLink[] = [
+    { label: 'Profile', icon: 'fa-solid fa-user-doctor', link: '/doctor/profile', tileClass: 'flex flex-col items-center justify-center p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-900/10 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/20 transition-colors' },
     { label: 'Documents', icon: 'fa-solid fa-folder-open', link: '/doctor/documents', tileClass: 'flex flex-col items-center justify-center p-4 rounded-2xl bg-orange-50 dark:bg-orange-900/10 text-orange-600 dark:text-orange-400 hover:bg-orange-100 dark:hover:bg-orange-900/20 transition-colors' },
     { label: 'Reports', icon: 'fa-solid fa-chart-line', link: '/doctor/reports', tileClass: 'flex flex-col items-center justify-center p-4 rounded-2xl bg-blue-50 dark:bg-blue-900/10 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/20 transition-colors' },
     { label: 'Earnings', icon: 'fa-solid fa-indian-rupee-sign', link: '/doctor/earnings', tileClass: 'flex flex-col items-center justify-center p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-900/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-900/20 transition-colors' },

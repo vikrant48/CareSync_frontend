@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, HostListener, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { AiAssistantWidgetComponent } from './ai-assistant-widget.component';
@@ -22,6 +22,8 @@ export interface AppShellTab {
   link?: string;
   exact?: boolean;
   opensMenu?: boolean;
+  /** Opens the AI assistant (phones and tablets have no floating assistant button) */
+  opensAssistant?: boolean;
 }
 
 @Component({
@@ -73,8 +75,17 @@ export interface AppShellTab {
              ? 'bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] overflow-hidden'
              : 'border-t bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700'"
            style="min-height: calc(3.25rem + env(safe-area-inset-bottom, 0px));">
-        <div class="grid items-center h-[3.25rem]"[class.text-sm]="variant === 'patient'" [class.grid-cols-3]="variant === 'patient'" [class.grid-cols-5]="variant === 'doctor'">
+        <div class="grid items-center h-[3.25rem]" [class.text-sm]="variant === 'patient'"
+             [style.grid-template-columns]="'repeat(' + tabs.length + ', minmax(0, 1fr))'">
           <ng-container *ngFor="let tab of tabs">
+            <button *ngIf="tab.opensAssistant" type="button" (click)="toggleAssistant()"
+                    aria-label="Ask the AI assistant" [attr.aria-pressed]="assistantOpen"
+                    [class]="tabClass" [class.nav-active]="assistantOpen">
+              <span class="w-8 h-8 -mt-0.5 rounded-full bg-[var(--primary)] text-white flex items-center justify-center shadow-md">
+                <i class="fa-solid fa-robot text-sm" aria-hidden="true"></i>
+              </span>
+              <span [class]="variant === 'doctor' ? 'text-[10px] font-medium' : 'text-xs'">{{ tab.label }}</span>
+            </button>
             <button *ngIf="tab.opensMenu" type="button" (click)="menuOpen = !menuOpen"
                     [attr.aria-label]="variant === 'doctor' ? 'Open menu' : 'Open Menu'"
                     [attr.aria-expanded]="menuOpen"
@@ -91,7 +102,7 @@ export interface AppShellTab {
                 <span class="text-xs mt-0.5">{{ tab.label }}</span>
               </ng-template>
             </button>
-            <a *ngIf="!tab.opensMenu" [routerLink]="tab.link" routerLinkActive="nav-active"
+            <a *ngIf="!tab.opensMenu && !tab.opensAssistant" [routerLink]="tab.link" routerLinkActive="nav-active"
                [routerLinkActiveOptions]="{ exact: !!tab.exact }" [class]="tabClass">
               <i [class]="tab.icon + (variant === 'doctor' ? ' text-base mb-0.5' : '')"></i>
               <span [class]="variant === 'doctor' ? 'text-[10px] font-medium' : 'text-xs mt-0.5'">{{ tab.label }}</span>
@@ -177,6 +188,17 @@ export class AppShellComponent {
   @Output() logout = new EventEmitter<void>();
 
   menuOpen = false;
+  assistantOpen = false;
+
+  @HostListener('window:nadiva-assistant-state', ['$event'])
+  onAssistantState(event: Event): void {
+    this.assistantOpen = !!(event as CustomEvent<boolean>).detail;
+  }
+
+  toggleAssistant(): void {
+    this.menuOpen = false;
+    window.dispatchEvent(new Event('nadiva-toggle-assistant'));
+  }
 
   get contentPadClass(): string {
     return this.variant === 'doctor'

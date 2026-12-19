@@ -242,7 +242,7 @@
     <!-- Details Modal -->
     <app-modal-shell [open]="showDetailsModal()" title="Booking Details"
         [subtitle]="selectedBooking() ? ('ID: #' + selectedBooking()!.id) : ''" icon="fas fa-flask"
-        iconWrapClass="bg-brand-soft text-brand" maxWidthClass="max-w-2xl" bodyClass="p-0" zIndexClass="z-[60]"
+        iconWrapClass="bg-brand-soft text-brand" maxWidthClass="max-w-2xl" bodyClass="p-0" zIndexClass="z-[110]"
         footerClass="p-5 bg-gray-50 dark:bg-gray-800/50" [hasFooter]="!!selectedBooking()"
         (close)="closeDetailsModal()">
         <ng-container *ngIf="selectedBooking() as booking">

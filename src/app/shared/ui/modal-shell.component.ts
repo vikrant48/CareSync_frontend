@@ -57,7 +57,11 @@ export class ModalShellComponent implements OnChanges, OnDestroy {
   @Input() icon = '';
   @Input() iconWrapClass = 'bg-blue-500/10 text-blue-500';
   @Input() maxWidthClass = 'max-w-md';
-  @Input() zIndexClass = 'z-50';
+  /**
+   * Above the top bar (z-[100]), the phone bottom tab bar (z-50) and the AI assistant (z-[60]), so a dialog's
+   * footer buttons (Book, Confirm, Sign) are never hidden behind the tab bar on phones.
+   */
+  @Input() zIndexClass = 'z-[110]';
   /** Extra panel classes (background, border, radius overrides) */
   @Input() panelClass = '';
   @Input() headerClass = '';

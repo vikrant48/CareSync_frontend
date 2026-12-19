@@ -41,7 +41,7 @@ export interface PaymentDetails {
       [showHeader]="false"
       [hasFooter]="false"
       maxWidthClass="max-w-3xl"
-      zIndexClass="z-[100]"
+      zIndexClass="z-[120]"
       bodyClass="p-0 relative"
       ariaLabel="Appointment Booking Payment"
       backdropClass="bg-black/80 backdrop-blur-sm"

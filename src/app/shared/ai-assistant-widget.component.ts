@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal, ElementRef, ViewChild, AfterViewChecked, OnInit } from '@angular/core';
+import { Component, computed, effect, inject, signal, ElementRef, HostListener, ViewChild, AfterViewChecked, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -74,12 +74,15 @@ const DOCTOR_SUGGESTIONS: ChatSuggestion[] = [
   standalone: true,
   imports: [CommonModule, FormsModule, PaymentPopupComponent, DatePickerComponent, VisionScannerComponent, ClinicalDictationComponent],
   template: `
-    <!-- Floating Trigger Button -->
+    <!-- Floating Trigger Button: desktop only. Below xl the bottom tab bar has an "Ask AI" tab instead,
+         so the button never covers sticky action bars (cart, pager, visit actions) on phones and tablets. -->
     <button
       *ngIf="!isOpen()"
       id="ai-widget-trigger"
+      type="button"
+      aria-label="Open the AI assistant"
       (click)="toggleChat()"
-      class="ai-theme fixed bottom-20 right-4 xl:bottom-8 xl:right-8 w-12 h-12 xl:w-14 xl:h-14 bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition z-[60] group"
+      class="ai-theme hidden xl:flex fixed bottom-20 right-4 xl:bottom-8 xl:right-8 w-12 h-12 xl:w-14 xl:h-14 bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white rounded-full shadow-2xl items-center justify-center hover:scale-110 active:scale-95 transition z-[60] group"
     >
       <i class="fas fa-robot text-xl md:text-2xl group-hover:rotate-12 transition-transform" aria-hidden="true"></i>
       <span class="absolute -top-1 -right-1 flex h-3 w-3" *ngIf="messages().length === 0">
@@ -141,7 +144,7 @@ const DOCTOR_SUGGESTIONS: ChatSuggestion[] = [
             [attr.maxlength]="maxMessageLength"
             [disabled]="isLoading() || isListening()"
             [placeholder]="isListening() ? 'Listening...' : (isDoctor() ? 'Ask about a patient (type @ to pick one) or your schedule...' : 'Ask anything, e.g. book a skin doctor tomorrow after 5pm')"
-            class="w-full bg-[var(--bg)] border border-[var(--border)] rounded-xl py-3 pl-4 pr-24 text-sm text-[var(--text)] placeholder-[var(--muted)] focus:outline-none focus:border-[var(--ai-accent)] focus:ring-1 focus:ring-[var(--ai-accent)] disabled:opacity-50 transition"
+            class="w-full bg-[var(--bg)] border border-[var(--border)] rounded-xl py-3 pl-4 pr-[7.5rem] text-sm text-[var(--text)] placeholder-[var(--muted)] focus:outline-none focus:border-[var(--ai-accent)] focus:ring-1 focus:ring-[var(--ai-accent)] disabled:opacity-50 transition"
           />
           <div class="absolute right-2.5 flex items-center gap-1">
             <button
@@ -344,7 +347,7 @@ const DOCTOR_SUGGESTIONS: ChatSuggestion[] = [
                   [attr.maxlength]="maxMessageLength"
                   [disabled]="isLoading() || isListening()"
                   [placeholder]="isListening() ? 'Listening...' : (isDoctor() ? 'Ask about a patient (type @ to pick one) or your schedule...' : 'Ask anything, e.g. book a skin doctor tomorrow after 5pm')"
-                  class="w-full bg-[var(--bg)] border border-[var(--border)] rounded-2xl py-3.5 pl-5 pr-28 text-sm text-[var(--text)] placeholder-[var(--muted)] focus:outline-none focus:border-[var(--ai-accent)] focus:ring-1 focus:ring-[var(--ai-accent)] disabled:opacity-50 transition"
+                  class="w-full bg-[var(--bg)] border border-[var(--border)] rounded-2xl py-3.5 pl-5 pr-[8rem] text-sm text-[var(--text)] placeholder-[var(--muted)] focus:outline-none focus:border-[var(--ai-accent)] focus:ring-1 focus:ring-[var(--ai-accent)] disabled:opacity-50 transition"
                 />
                 <div class="absolute right-3 flex items-center gap-1.5">
                   <button
@@ -810,6 +813,13 @@ export class AiAssistantWidgetComponent implements AfterViewChecked, OnInit {
   }
 
   isOpen = signal(false);
+  /** Tells the mobile "Ask AI" tab whether the assistant is open, so it can show as active */
+  private readonly announceOpenState = effect(() => {
+    const open = this.isOpen();
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('nadiva-assistant-state', { detail: open }));
+    }
+  });
   isExpanded = signal(false);
   isDoctor = signal(false);
   isLoading = signal(false);
@@ -1088,6 +1098,12 @@ export class AiAssistantWidgetComponent implements AfterViewChecked, OnInit {
     } else {
       this.recognition.start();
     }
+  }
+
+  /** The "Ask AI" tab in the mobile bottom bar (app-shell) opens and closes the assistant through this event. */
+  @HostListener('window:nadiva-toggle-assistant')
+  onToggleRequest() {
+    this.toggleChat();
   }
 
   toggleChat() {

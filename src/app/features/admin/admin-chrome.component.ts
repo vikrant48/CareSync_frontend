@@ -37,7 +37,7 @@ interface AdminNavGroup {
       </aside>
 
       <!-- Sidebar (mobile slide-out) -->
-      <div *ngIf="menuOpen" class="lg:hidden fixed inset-0 z-50 flex" role="dialog" aria-modal="true" aria-label="Admin navigation">
+      <div *ngIf="menuOpen" class="lg:hidden fixed inset-0 z-[110] flex" role="dialog" aria-modal="true" aria-label="Admin navigation">
         <div class="absolute inset-0 bg-black/50" (click)="menuOpen = false"></div>
         <aside class="relative w-72 max-w-[85vw] h-full flex flex-col bg-[var(--panel)] border-r border-[var(--border)] shadow-2xl">
           <ng-container *ngTemplateOutlet="sidebar"></ng-container>

@@ -22,7 +22,7 @@ import { extractApiError } from './utils/api-error.util';
       {{ loading() ? 'Explaining...' : 'Explain' }}
     </button>
 
-    <div *ngIf="isOpen() && !inline" class="fixed inset-0 z-[80] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+    <div *ngIf="isOpen() && !inline" class="fixed inset-0 z-[110] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
          (click)="close($event)" role="dialog" aria-modal="true" aria-label="Lab report explanation">
       <div class="w-full max-w-lg max-h-[85vh] flex flex-col bg-[var(--panel)] border border-[var(--border)] rounded-2xl shadow-2xl"
            (click)="$event.stopPropagation()">

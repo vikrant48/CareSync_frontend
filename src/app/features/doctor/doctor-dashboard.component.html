@@ -59,7 +59,7 @@
           <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
         </div>
         <div class="min-w-0">
-          <div class="text-[11px] font-semibold text-muted truncate">Today’s Appointments</div>
+          <div class="text-[11px] font-semibold text-muted leading-tight">Today’s Appointments</div>
           <div class="text-lg sm:text-2xl font-extrabold text-[var(--text)] mt-0.5" *ngIf="!loadingAppointments">
             {{ todayAppointments.length }}
           </div>
@@ -81,7 +81,7 @@
           <i class="fa-solid fa-users" aria-hidden="true"></i>
         </div>
         <div class="min-w-0">
-          <div class="text-[11px] font-semibold text-muted truncate">Total Patients</div>
+          <div class="text-[11px] font-semibold text-muted leading-tight">Total Patients</div>
           <div class="h-6 w-12 bg-[var(--bg)] rounded animate-pulse" *ngIf="loadingMetrics"></div>
           <div class="text-lg sm:text-2xl font-extrabold text-[var(--text)] mt-0.5" *ngIf="!loadingMetrics">
             {{ metricsUnavailable ? '—' : (metrics?.totalPatients ?? 0) }}
@@ -103,7 +103,7 @@
           <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
         </div>
         <div class="min-w-0">
-          <div class="text-[11px] font-semibold text-muted truncate">Pending Reports</div>
+          <div class="text-[11px] font-semibold text-muted leading-tight">Pending Reports</div>
           <div class="h-6 w-12 bg-[var(--bg)] rounded animate-pulse" *ngIf="loadingMetrics"></div>
           <div class="text-lg sm:text-2xl font-extrabold text-[var(--text)] mt-0.5" *ngIf="!loadingMetrics">
             {{ metricsUnavailable ? '—' : (metrics?.pendingReports ?? 0) }}
@@ -125,7 +125,7 @@
           <i class="fa-solid fa-star" aria-hidden="true"></i>
         </div>
         <div class="min-w-0">
-          <div class="text-[11px] font-semibold text-muted truncate">Patient Satisfaction</div>
+          <div class="text-[11px] font-semibold text-muted leading-tight">Patient Satisfaction</div>
           <div class="h-6 w-16 bg-[var(--bg)] rounded animate-pulse" *ngIf="loadingMetrics"></div>
           <div class="text-lg sm:text-2xl font-extrabold text-[var(--text)] mt-0.5" *ngIf="!loadingMetrics">
             {{ satisfactionLabel() }}
