@@ -44,7 +44,7 @@
     "@tailwindcss/postcss": "^4.1.14",
     "@types/chart.js": "^2.9.41",
     "@types/express": "^4.17.17",
-    "@types/jasmine": "~5.1.0",
+    "@types/jasmine": "~7.0.0",
     "@types/node": "^18.18.0",
     "@types/sockjs-client": "^1.5.4",
     "autoprefixer": "^10.4.16",
