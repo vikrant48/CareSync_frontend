@@ -10,6 +10,7 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'docs', renderMode: RenderMode.Prerender },
   { path: 'privacy', renderMode: RenderMode.Prerender },
   { path: 'terms', renderMode: RenderMode.Prerender },
+  { path: 'cookies', renderMode: RenderMode.Prerender },
   { path: 'contact', renderMode: RenderMode.Prerender },
   { path: 'for-patients', renderMode: RenderMode.Prerender },
   { path: 'for-doctors', renderMode: RenderMode.Prerender },

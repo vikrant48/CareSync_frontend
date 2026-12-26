@@ -5,7 +5,7 @@ import { AuthService } from '../../core/services/auth.service';
 import { ThemeService } from '../../core/services/theme.service';
 
 export type AdminSection = 'overview' | 'specializations' | 'users' | 'doctors' | 'appointments' | 'labtests' | 'master'
-  | 'security' | 'analytics' | 'finance';
+  | 'security' | 'audit' | 'analytics' | 'finance';
 type ThemeChoice = 'light' | 'dark' | 'system';
 
 interface AdminNavItem {
@@ -202,6 +202,7 @@ export class AdminChromeComponent implements OnInit {
       title: 'Security',
       items: [
         { section: 'security', label: 'Security', icon: 'fa-solid fa-shield-halved', hint: 'Blocked IP addresses and data encryption' },
+        { section: 'audit', label: 'Audit log', icon: 'fa-solid fa-clipboard-list', hint: 'Who opened or changed health records, and refused access' },
       ],
     },
   ];

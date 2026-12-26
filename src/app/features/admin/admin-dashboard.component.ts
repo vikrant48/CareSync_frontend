@@ -17,6 +17,7 @@ import { AdminAppointmentsComponent } from './admin-appointments.component';
 import { AdminLabTestsComponent } from './admin-lab-tests.component';
 import { AdminPlatformStatsComponent } from './admin-platform-stats.component';
 import { AdminSpecializationStatsComponent } from './admin-specialization-stats.component';
+import { AdminAuditLogComponent } from './admin-audit-log.component';
 import { ConfirmService } from '../../core/services/confirm.service';
 
 type DashboardSection = Exclude<AdminSection, 'analytics'>;
@@ -33,7 +34,7 @@ interface MasterType {
   imports: [CommonModule, FormsModule, ModalShellComponent, PageLoaderComponent, PaginatorComponent, StatCardComponent,
     FilterBarComponent, AdminChromeComponent, AdminSessionsModalComponent,
     AdminReencryptionCardComponent, AdminAppointmentsComponent, AdminLabTestsComponent,
-    AdminPlatformStatsComponent, AdminSpecializationStatsComponent],
+    AdminPlatformStatsComponent, AdminSpecializationStatsComponent, AdminAuditLogComponent],
   templateUrl: './admin-dashboard.component.html',
   styleUrls: ['./admin-ui.css'],
 })
@@ -46,7 +47,7 @@ export class AdminDashboardComponent implements OnInit {
   private router = inject(Router);
 
   private readonly sections: DashboardSection[] = ['overview', 'specializations', 'users', 'doctors', 'appointments', 'labtests',
-    'master', 'security'];
+    'master', 'security', 'audit'];
   activeTab: DashboardSection = 'overview';
 
   // ---------------------------------------------------------------- users

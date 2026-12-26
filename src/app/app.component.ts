@@ -12,11 +12,12 @@ import { OfflineBannerComponent } from './shared/offline-banner.component';
 import { ConfirmDialogComponent } from './shared/ui/confirm-dialog.component';
 import { ToastContainerComponent } from './shared/toast-container.component';
 import { ExploreMenuComponent } from './shared/explore-menu.component';
+import { CookieBannerComponent } from './shared/cookie-banner.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, CommonModule, OfflineBannerComponent, ConfirmDialogComponent, ToastContainerComponent, ExploreMenuComponent],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, CommonModule, OfflineBannerComponent, ConfirmDialogComponent, ToastContainerComponent, ExploreMenuComponent, CookieBannerComponent],
   templateUrl: './app.component.html',
 })
 export class AppComponent {

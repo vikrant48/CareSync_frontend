@@ -41,28 +41,43 @@
   } catch (e) { }
 })();
 
-// Visitor counts (Vercel Web Analytics): cookie-free page views, on the live site only. Only the public pages are
-// counted, and without the query string, so no portal address (record ids) or link token (password reset) ever
-// leaves the browser. The script is served from this site (/_vercel/...), which the CSP's 'self' already allows.
+// Visitor counts (Vercel Web Analytics): cookie-free page views, on the live site only, and only after the visitor
+// accepts on the cookie banner (CookieConsentService stores the choice under caresync_cookie_consent and calls
+// window.nadivaAnalytics() when it changes). Only the public pages are counted, and without the query string, so no
+// portal address (record ids) or link token (password reset) ever leaves the browser. The script is served from
+// this site (/_vercel/...), which the CSP's 'self' already allows.
 (function () {
   try {
     if (location.hostname !== 'nadiva.vercel.app') return;
-    var PUBLIC = ['', '/home', '/docs', '/privacy', '/terms', '/contact', '/login', '/register', '/for-patients',
-      '/for-doctors', '/help', '/blog'];
+    var PUBLIC = ['', '/home', '/docs', '/privacy', '/terms', '/cookies', '/contact', '/login', '/register',
+      '/for-patients', '/for-doctors', '/help', '/blog'];
     // Every help guide and blog post is public too (one path segment after the prefix, nothing else)
     var PUBLIC_PREFIX = /^\/(help|blog)\/[a-z0-9-]+$/;
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    window.va('beforeSend', function (event) {
-      var url = new URL(event.url);
-      var path = url.pathname.replace(/\/+$/, '');
-      if (PUBLIC.indexOf(path) === -1 && !PUBLIC_PREFIX.test(path)) return null;
-      event.url = url.origin + (path || '/');
-      return event;
-    });
-    var script = document.createElement('script');
-    script.defer = true;
-    script.src = '/_vercel/insights/script.js';
-    document.head.appendChild(script);
+    var allowed = function () {
+      try {
+        var choice = JSON.parse(localStorage.getItem('caresync_cookie_consent') || 'null');
+        return !!(choice && choice.analytics === true);
+      } catch (e) { return false; }
+    };
+    var started = false;
+    window.nadivaAnalytics = function () {
+      if (started || !allowed()) return;
+      started = true;
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      window.va('beforeSend', function (event) {
+        if (!allowed()) return null; // consent withdrawn after the script loaded
+        var url = new URL(event.url);
+        var path = url.pathname.replace(/\/+$/, '');
+        if (PUBLIC.indexOf(path) === -1 && !PUBLIC_PREFIX.test(path)) return null;
+        event.url = url.origin + (path || '/');
+        return event;
+      });
+      var script = document.createElement('script');
+      script.defer = true;
+      script.src = '/_vercel/insights/script.js';
+      document.head.appendChild(script);
+    };
+    window.nadivaAnalytics();
   } catch (e) { }
 })();
 

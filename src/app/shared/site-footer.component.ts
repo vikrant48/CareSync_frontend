@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { CookieConsentService } from '../core/services/cookie-consent.service';
 
 /** Footer of the public pages (home, audience pages, help centre, blog): every public page in one place */
 @Component({
@@ -28,11 +29,17 @@ import { RouterLink } from '@angular/router';
           </nav>
         }
       </div>
-      <p class="container mx-auto px-4 sm:px-6 pb-8 text-xs text-gray-500 dark:text-gray-400">© {{ year }} Nadiva. Not for emergencies: call 112.</p>
+      <div class="container mx-auto px-4 sm:px-6 pb-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs text-gray-500 dark:text-gray-400">
+        <p>© {{ year }} Nadiva. Not for emergencies: call 112.</p>
+        <button type="button" (click)="consent.openSettings()" class="font-medium hover:text-emerald-700 dark:hover:text-emerald-400 underline underline-offset-2">
+          Cookie settings
+        </button>
+      </div>
     </footer>
   `,
 })
 export class SiteFooterComponent {
+  readonly consent = inject(CookieConsentService);
   readonly year = new Date().getFullYear();
   readonly columns: { label: string; links: { label: string; path: string }[] }[] = [
     {
@@ -58,6 +65,7 @@ export class SiteFooterComponent {
         { label: 'Technical overview', path: '/docs' },
         { label: 'Privacy Policy', path: '/privacy' },
         { label: 'Terms of Use', path: '/terms' },
+        { label: 'Cookie Policy', path: '/cookies' },
         { label: 'Contact', path: '/contact' },
       ],
     },

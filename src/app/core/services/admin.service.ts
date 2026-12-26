@@ -80,6 +80,38 @@ export interface AdminAppointment {
   isActive?: boolean;
 }
 
+/** One row of the access audit trail (GET /api/admin/audit-logs). Never holds patient data. */
+export interface AuditLogEntry {
+  id: number;
+  timestamp: string;
+  username: string;
+  action: string;
+  entityName: string;
+  entityId: string;
+  details?: string;
+  ipAddress?: string;
+}
+
+export type AuditLogKind = 'DENIED' | 'CHANGES' | 'READS';
+
+export interface AuditLogQuery {
+  username?: string;
+  recordId?: string;
+  from?: string;
+  to?: string;
+  kind?: AuditLogKind | null;
+  page: number;
+  size: number;
+}
+
+export interface AuditLogPage {
+  content: AuditLogEntry[];
+  totalElements: number;
+  totalPages: number;
+  number: number;
+  size: number;
+}
+
 @Injectable({ providedIn: 'root' })
 export class AdminService {
   private baseUrl = environment.apiBaseUrl;
@@ -186,6 +218,17 @@ export class AdminService {
   /** Refused by the backend when the appointment has clinical, payment or chat records */
   deleteAppointment(appointmentId: number) {
     return this.http.delete<{ message: string }>(`${this.baseUrl}/api/appointments/admin/${appointmentId}`);
+  }
+
+  /** Mandatory entries only (refused access, changes, opening health records), newest first */
+  getAuditLogs(query: AuditLogQuery) {
+    let params = new HttpParams().set('page', query.page).set('size', query.size).set('mandatoryOnly', true);
+    if (query.username?.trim()) params = params.set('username', query.username.trim());
+    if (query.recordId?.trim()) params = params.set('recordId', query.recordId.trim());
+    if (query.from) params = params.set('from', query.from);
+    if (query.to) params = params.set('to', query.to);
+    if (query.kind) params = params.set('kind', query.kind);
+    return this.http.get<AuditLogPage>(`${this.baseUrl}/api/admin/audit-logs`, { params });
   }
 
   changeUserPassword(userId: number, newPassword: string, confirmPassword: string) {
